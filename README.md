@@ -258,4 +258,4 @@ Soon to be added : a application dashboard using `Streamlit` for instant analysi
 - Refactored the code and removed hardcoded directory paths.
 - Added supporting Python modules under `src/`.
 - Added .gitattributes to fix `.png` images
-- Added `requirement.txt` for easier environment setup.
+- Added `requirements.txt` for easier environment setup.
