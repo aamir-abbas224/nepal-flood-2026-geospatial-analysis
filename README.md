@@ -17,7 +17,7 @@
   - [Limitations and Challenges](#limitations-and-challenges)
   - [Conclusion](#conclusion)
   - [Future Work](#future-work)
-  - [Update](#update)
+  - [Updates](#updates)
 
 ## Overview
 
@@ -37,29 +37,17 @@ The project is organized into three main directories and three supporting files.
 
 ## Project Structure
 
-Please refer below the structure of the project:
+The project is organized into the following directories and supporting files:
 
-***Directories***
-
-*NEPAL_FLOOD_DATA*/
-Contains the original datasets downloaded from the source, including JSON and CSV files.
-
-*TRANSFORMED_NEPAL_FLOOD_DATA*/
-Contains datasets extracted from the original files and transformed into CSV format. It also includes an uncleaned master dataset created by combining the individual transformed files.
-
-*CLEANED_NEPAL_FLOOD_DATA*/
-Contains individually cleaned CSV datasets and the consolidated CLEAN_MASTER_DATA_FILE.csv.
-
-**Supporting Files**
-
-*DATA_EXTRACTOR*.py
-Contains the dataset resource links and extraction logic used to download the individual datasets into NEPAL_FLOOD_DATA/.
-
-*main*.ipynb
-Handles data extraction, transformation, and the creation of the master dataset. It also contains the subsequent cleaning workflow.
-
-*master_data_analysis*.ipynb
-Contains the exploratory data analysis (EDA), including data summaries, statistical observations, and visualizations.
+| Directory/File | Purpose |
+|---|---|
+| `src/` | Contains Python modules for data validation and exploratory data analysis. |
+| `notebooks/` | Contains Jupyter notebooks for data validation and master dataset exploration. |
+| `Outputs/Visualization/` | Stores generated visualizations used in the analysis and README. |
+| `data/` | Stores raw, cleaned, and transformed datasets locally. Excluded from version control through `.gitignore`. |
+| `.gitignore` | Specifies files and directories excluded from Git version control. |
+| `README.md` | Documents the project overview, methodology, findings, and execution instructions. |
+| `LICENSE` | Defines the terms under which the project can be used and distributed.
 
 ## Data Sources
 
@@ -97,6 +85,7 @@ The project was developed using *Python and Jupyter Notebook*, with the followin
 | Requests | 2.34.2 | Downloading datasets from online sources |
 | JSON | Standard Library | Reading and processing JSON-formatted data |
 | Pathlib | Standard Library | File and directory management |
+| ruff | 0.17.5 | Formatting & linting |
 | Glob | Standard Library | Locating and accessing files using patterns |
 
 **Development Environment:** Jupyter Notebook (updated folder structure and added .py files in `src`)
@@ -111,9 +100,11 @@ pip install pandas numpy matplotlib requests jupyter
 
 ### How to Run
 
-1. Open `main.ipynb` and run all cells. This downloads the raw data, creates the required folders, transforms and cleans the data, and builds the master dataset along with the individual cleaned files.
+1. Open notebooks/data_validation.ipynb and run the cells to inspect the dataset structure, data types, missing values, duplicate records, and validation results.
 
-2. Open `master_data_analysis.ipynb` and run all cells to see the exploratory analysis and charts.
+2. Open notebooks/master_data_eda.ipynb and run the cells to explore the consolidated master dataset, examine patterns, and reproduce the visualizations.
+
+Note: The datasets are excluded from version control and must be obtained separately from the original data source. Ensure they are placed in the expected local data/ directory structure before running the notebooks.
 
 ## Data Processing
 
@@ -121,19 +112,25 @@ The data processing was carried out in multiple stages, starting with downloadin
 
 1.*Data Extraction*
 
-The datasets were downloaded from the HDX source using Python's Requests library. The individual resource links were stored in DATA_EXTRACTOR.py, which handles downloading the files and saving them in the NEPAL_FLOOD_DATA/ folder.
+The project follows a structured data preparation and analysis workflow, consisting of the following stages:
 
-2. *Data* *Transformation*
+1. **Data Organization**
 
-The downloaded files contained data in different formats, mainly JSON and CSV. The JSON files were processed to extract the relevant properties and geographic information, which were then converted into CSV files for easier handling and analysis.
+Raw, cleaned, and transformed datasets are maintained locally under the data/ directory. These files are excluded from Git version control.
 
-3. *Data* *Cleaning*
+2. **Data Validation**
 
-The transformed CSV files were cleaned individually. This involved handling missing values, replacing certain placeholder entries, and removing columns that contained no useful data. The cleaned files were then saved in CLEANED_NEPAL_FLOOD_DATA/.
+The validation workflow examines dataset structure, column consistency, missing values, duplicate records, data types, and other relevant quality checks.
 
-4. *Data* *Consolidation*
+3. **Data Preparation**
 
-After cleaning the individual datasets, they were combined into a single master CSV file called CLEAN_MASTER_DATA_FILE.csv. This provided a consolidated dataset that could be used for further exploration and analysis
+The consolidated master dataset is prepared for exploratory analysis, with validation checks used to identify potential inconsistencies and data quality limitations.
+
+4. **Exploratory Analysis**
+
+The prepared dataset is examined to understand infrastructure records, reported damage, attribute completeness, and the distribution of available information.
+
+The supporting Python modules are maintained in `src/`, while the corresponding workflows and analysis are documented in the Jupyter notebooks under `notebooks/`.
 
 ## Exploratory Data Analysis
 
@@ -203,7 +200,7 @@ The `coordinates` and `geometry_type` columns were left untouched. Working with 
 
 Soon to be added : a application dashboard using `Streamlit` for instant analysis and viewing of my work.
 
-## Update
+## Updates
 **Version 1.0**
 - Restructured the project directories.
 - Refactored the code and removed hardcoded directory paths.
