@@ -1,6 +1,7 @@
 # Nepal Flood 2026: Humanitarian Geospatial Data Analysis
 
 - [Nepal Flood 2026: Humanitarian Geospatial Data Analysis](#nepal-flood-2026-humanitarian-geospatial-data-analysis)
+  - [Quick Overview & Findings](#quick-overview--findings)
   - [Overview](#overview)
   - [Research Objectives](#research-objectives)
   - [Project Structure](#project-structure)
@@ -19,6 +20,29 @@
   - [Future Work](#future-work)
   - [Updates](#updates)
 
+---
+
+## Quick Overview & Findings
+
+* **What this project is:** An exploratory analysis of humanitarian geospatial data (from OSM, Overture Maps, NAXA, and field reports) covering the August 2026 Bhote Koshi and Trishuli floods in Nepal.
+  
+* **Why I changed the approach:** I originally planned to use anomaly detection (ML) to predict heavily affected areas. After checking the dataset, I found over
+**90% missing values** in key columns, so I pivoted to Exploratory Data Analysis (EDA) to audit data quality instead of forcing a model on incomplete data.
+
+* **Key Findings:**
+  * **Missing data:** More than 90% of rows are missing population and structural details, making it impossible to estimate how many people were affected.
+    
+  * **200m buffer zone:** The dataset includes a 200-metre buffer outside the actual flood area, so being listed in the dataset doesn't mean a building or bridge
+ was actually flooded.
+
+  * **Uneven damage reports:** Out of **[Z]** mapped features, **[X]** were marked damaged and **[Y]** destroyed, though detail levels vary a lot between bridges, schools, hospitals, and houses.
+    
+  * **Outdated entries:** Some records don't match the August 26, 2026 flood timeline and appear to be older map data.
+  
+* **Code Setup:** Organized into modular Python scripts (`src/`) and notebooks (`notebooks/`) using `pathlib` with no hardcoded file paths.
+  
+---
+
 ## Overview
 
 This project explores geospatial data associated with the 2026 Nepal floods, focusing on infrastructure, reported damage, and the availability and reliability of humanitarian mapping data.
@@ -27,6 +51,8 @@ The analysis uses geographic datasets published by the Humanitarian OpenStreetMa
 
 Using Python and libraries such as Pandas, NumPy, and Matplotlib, the project involves extracting, cleaning, transforming, and exploring the available data to identify patterns, assess data completeness, and understand the limitations of the available information.
 
+---
+
 ## Research Objectives
 
 Initially, the objective was to apply Machine Learning algorithms such as anomaly detection to analyze the integrity and to also predict which areas are affected the most and require urgent humanitarian support.
@@ -34,6 +60,8 @@ Initially, the objective was to apply Machine Learning algorithms such as anomal
 Due to limitation in the **dataset**, it was later reduced to exploratory analysis(EDA) to eventually extract and provide as much as relevant and important information as possible.
 
 The project is organized into three main directories and three supporting files.
+
+---
 
 ## Project Structure
 
@@ -48,6 +76,8 @@ The project is organized into the following directories and supporting files:
 | `.gitignore` | Specifies files and directories excluded from Git version control. |
 | `README.md` | Documents the project overview, methodology, findings, and execution instructions. |
 | `LICENSE` | Defines the terms under which the project can be used and distributed.
+
+---
 
 ## Data Sources
 
@@ -72,6 +102,8 @@ The available layers include infrastructure information, bridge damage assessmen
 
 Important data consideration: The geographic area covered by the dataset includes the observed flood extent and a surrounding 200-metre buffer, as specified in the source dataset documentation. Therefore, the presence of a feature in the dataset does not necessarily mean that it was directly affected by flooding or sustained damage.
 
+---
+
 ## Tools and Technologies
 
 The project was developed using *Python and Jupyter Notebook*, with the following libraries:
@@ -88,15 +120,19 @@ The project was developed using *Python and Jupyter Notebook*, with the followin
 | ruff | 0.17.5 | Formatting & linting |
 | Glob | Standard Library | Locating and accessing files using patterns |
 
+
 **Development Environment:** Jupyter Notebook (updated folder structure and added .py files in `src`)
+
+---
 
 ### Installation
 
 ```bash
 git clone https://github.com/aamir-abbas224/nepal-flood-2026-geospatial-analysis.git
 cd nepal-flood-2026-geospatial-analysis
-pip install pandas numpy matplotlib requests jupyter
+pip install -r requirements.txt
 ```
+---
 
 ### How to Run
 
@@ -105,6 +141,8 @@ pip install pandas numpy matplotlib requests jupyter
 2. Open notebooks/master_data_eda.ipynb and run the cells to explore the consolidated master dataset, examine patterns, and reproduce the visualizations.
 
 Note: The datasets are excluded from version control and must be obtained separately from the original data source. Ensure they are placed in the expected local data/ directory structure before running the notebooks.
+
+---
 
 ## Data Processing
 
@@ -132,11 +170,15 @@ The prepared dataset is examined to understand infrastructure records, reported 
 
 The supporting Python modules are maintained in `src/`, while the corresponding workflows and analysis are documented in the Jupyter notebooks under `notebooks/`.
 
+---
+
 ## Exploratory Data Analysis
 
 After initial review and completion of master dataset. exploratory analysis was performed on it. The objective as stated was to apply ML techniques eventually but it was discovered that due to data constraints it won't be able to produce any meaningful results.
 
 Below graphs provide the constraints as mentioned above:
+
+---
 
 ### Data Constraint Graph
 
@@ -152,9 +194,11 @@ The graph shows the damaged/destroyed infrastructure affected by the floods.
 
 ![Damage/Destroyed Assessment Distribution](Outputs/Visualization/destruction_assessment.png)
 
-## Amenities Recorded
+### Amenities Recorded
 
 ![Amenities Recorded Distribution](Outputs/Visualization/amenities_recorded.png)
+
+---
 
 ## Key Findings
 
@@ -172,6 +216,8 @@ The exploratory analysis revealed several observations about the available datas
 
 These observations highlight both the value of the available humanitarian mapping data and the limitations that need to be considered when interpreting its contents.
 
+---
+
 ## Limitations and Challenges
 
 1. Missing Values: Several data attributes had missing-value percentages of 90% or above. This created considerable limitations for both machine learning implementation and drawing meaningful conclusions from the available information.
@@ -184,6 +230,8 @@ These observations highlight both the value of the available humanitarian mappin
 
 These limitations affected the scope of the analysis and highlighted the importance of understanding data quality and context before drawing conclusions.
 
+---
+
 ## Conclusion
 
 This project provided an opportunity to work with real-world humanitarian geospatial data and understand the challenges involved in processing and analyzing it.
@@ -194,14 +242,20 @@ The analysis highlighted the importance of data completeness, consistency, and r
 
 Overall, the project helped establish a foundation for further analysis and demonstrated the importance of understanding the data before attempting to build predictive models.
 
+---
+
 ## Future Work
 
 The `coordinates` and `geometry_type` columns were left untouched. Working with them would require a Python library such as [Folium](https://python-visualization.github.io/folium/), which is a powerful geospatial visualizations library used to create interactive web maps .
 
 Soon to be added : a application dashboard using `Streamlit` for instant analysis and viewing of my work.
 
+---
+
 ## Updates
 **Version 1.0**
 - Restructured the project directories.
 - Refactored the code and removed hardcoded directory paths.
 - Added supporting Python modules under `src/`.
+- Added .gitattributes to fix `.png` images
+- Added `requirement.txt` for easier environment setup.
