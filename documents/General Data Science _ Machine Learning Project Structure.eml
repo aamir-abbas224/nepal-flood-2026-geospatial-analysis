@@ -1,0 +1,2072 @@
+Delivered-To: abbasaamir224@gmail.com
+Received: by 2002:a05:6638:1ee7:b0:61d:865:91ec with SMTP id gw7csp1622875jab;
+        Tue, 3 Nov 2026 18:05:21 -0800 (PST)
+X-Received: by 2002:a05:690c:f90:b0:8ab:3b98:5a30 with SMTP id 00721157ae682-8b1c68babdfmr127282847b3.33.1793757921650;
+        Tue, 03 Nov 2026 18:05:21 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1793757921; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=XZzpzvhdT6o2vQ/M/cBw5RXt+2HKgHzTc59xFfg6/ZNgE7MRCuSp4vIVT1/zr0c59k
+         NYLn26Q5YUvJmkA7wd+e85/l5hqQvEqcLaZ2f9GnA+bigIOp3c3R5DbErUvDfI7YGXh2
+         GuOhGS5wxjUYUwa1iD0Gccq2Dv5SL3L92LxfPNjR4Q0PHy6ZcKYEsA9rUR7BDN9phF0n
+         1ooMKc7zs7GjH5rJ+B8mvUh6abjW/pKMZf+HYayaqaLfpMaZY07pnWhParaUvOff2efA
+         wcImb0a0zQigUa9Dw1WJ34nFHXY0r6e5lGYS1uHOIjlRZjsQuKizZl2imCBd2HBv/ah9
+         /eZA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:msip_labels:content-language:accept-language
+         :message-id:date:thread-index:thread-topic:subject:to:from
+         :dkim-signature;
+        bh=EAjZcDqZtSjS3lLED2OvB7XL6gI8NwudfVX3fJ15j3s=;
+        fh=HTHIVp07OnI9aTz7+kLVWBwsuTJyi4jukck/8/edjS4=;
+        b=YDV8wkZ3ul8GT4XWp4ze48tNiJ8xK4eQrOzc4nOqo2+NpLI8NUJwlPhRm1uAFe0JQi
+         vImdIzbWkzQrSUH1HV1JlUV0M0GQZr89Tk7weCFl4JHzfR/8pRHszBgh3pSporWqWV97
+         qlNZaEpqa96iPbUhWypJvKNAf3zytqZUvN3WDquq0L+LCCEZyn20pFNypDZthXw4Fzrq
+         PpYqlEqYleGNyGjFp15YqVFb8j3Q7WRabNClYJZGYIBHKEAWGW/n00J3sxKakvlkBrO8
+         5y56yOkGEyWZ66Hjl7HXQRjGEq8/v2pr0HzJ35GS538HtYacISySFpSJsWnwLB3jFvF1
+         vWgw==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@tasnee.com header.s=selector2 header.b=gBkGLMbx;
+       arc=pass (i=1 spf=pass spfdomain=tasnee.com dkim=pass dkdomain=tasnee.com dmarc=pass fromdomain=tasnee.com);
+       spf=pass (google.com: domain of a.abbas@tasnee.com designates 2a01:111:f403:c20f::7 as permitted sender) smtp.mailfrom=a.abbas@tasnee.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tasnee.com
+Return-Path: <a.abbas@tasnee.com>
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazlp170130007.outbound.protection.outlook.com. [2a01:111:f403:c20f::7])
+        by mx.google.com with ESMTPS id 00721157ae682-8b309bcf855si9475867b3.210.2026.11.03.18.05.21
+        for <abbasaamir224@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 03 Nov 2026 18:05:21 -0800 (PST)
+Received-SPF: pass (google.com: domain of a.abbas@tasnee.com designates 2a01:111:f403:c20f::7 as permitted sender) client-ip=2a01:111:f403:c20f::7;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@tasnee.com header.s=selector2 header.b=gBkGLMbx;
+       arc=pass (i=1 spf=pass spfdomain=tasnee.com dkim=pass dkdomain=tasnee.com dmarc=pass fromdomain=tasnee.com);
+       spf=pass (google.com: domain of a.abbas@tasnee.com designates 2a01:111:f403:c20f::7 as permitted sender) smtp.mailfrom=a.abbas@tasnee.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tasnee.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=upizuDvWW6+zU2GpdOgxZ95HVX2qcVhABCyArAGEoKKfGP3VjZgEKJMhvRhazhGB3xMd5LgjBrpMzt6yX+3hOgEPGWGqVrfRnaolXSnux+RXfn4z4u2nmvZVhmAcN5MXEFyXfRXzLgiLto3MXXdEjCUQDzkARj1CkXMEqlULDe/S1wJ38uY6Suuv4xPYcRqfhY3gQ+XDJvobavS5gLYBTbFuhZ6CvDEYrOF9gZAZB5uLYjdDIAMgogKjS4SyVedBZPqJA9S3mCLAMDdtK7dr01qy/BOjFim53ppXabZj/k5LYR6ar8b1Vgkk39snOxDBSDERMmkr3MuluhyHs6c4Kg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EAjZcDqZtSjS3lLED2OvB7XL6gI8NwudfVX3fJ15j3s=;
+ b=HJjFcH5576UjQ6yWU/MWqAu4DoQAyS1jRzdri6AVOFAkagJEAUsadvHpUdZJFcP/0NLkdXinawHxI7SFS4G3z1MpRFPiVTPk9jNGL8RhgnCWT0zGFG2420DkLdu4tNKNwnuDcQ5+sFWRYYbdCHagouNGEeRo8lU/w4zXRSA0yfi8keEkAWQlvoA5sAgNAyoDMq/UVMA9PqqIOM7ZNc1Px9c/TNbCYKtdDiuzLaXhEY7D/9Y7Mffz2+1Ixd8rL6DNTBhYHWgT8r+WzcV0T/FnMbHBliz32xzQwQcw8z7Mrgg+6C/x0r3sW8Nm287977mK6ucOO2pM+5IJlAJpL6S/bQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=tasnee.com; dmarc=pass action=none header.from=tasnee.com;
+ dkim=pass header.d=tasnee.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tasnee.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EAjZcDqZtSjS3lLED2OvB7XL6gI8NwudfVX3fJ15j3s=;
+ b=gBkGLMbx7XILHSLz7TNzPpAk81trE8sa9bOEi0v4xJu98rfodTfPdSffXqzvKBDyc0SVJyaueRIV7g3xcYDGKfBTmSviqK6tNNUi/FExX0RpJ3WDXiY14noxCBM8iLEXKwu4nJz+H18aEJuPgEQ2flojwXlfVh6jbaiN7dRXPWc/7Oql7jSJNJFsmmhlfZ6da9gdyq75PvlJDu84TgsxhBsk4PnNCnfhqZ4P10+VWvFH8tlcfSEiMzhOi3XO40YmSBJPT5rzfGQAhRYHwkKLA/F6QROnQmkZOXvHkGQYfMs/ldPrj3BcC2Jo9Q/iPhMiDADBQ7+kGQi+DrDVlDBBNg==
+Received: from DBBPR04MB6058.eurprd04.prod.outlook.com (2603:10a6:10:c6::19)
+ by PAXPR04MB9373.eurprd04.prod.outlook.com (2603:10a6:102:2b5::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.569.12; Wed, 4 Nov
+ 2026 02:05:18 +0000
+Received: from DBBPR04MB6058.eurprd04.prod.outlook.com
+ ([fe80::2d33:6dcb:3010:93d2]) by DBBPR04MB6058.eurprd04.prod.outlook.com
+ ([fe80::2d33:6dcb:3010:93d2%6]) with mapi id 15.21.0569.011; Wed, 4 Nov 2026
+ 02:05:18 +0000
+From: Aamir Abbas <a.abbas@tasnee.com>
+To: Aamir Abbas <abbasaamir224@gmail.com>
+Subject: General Data Science / Machine Learning Project Structure
+Thread-Topic: General Data Science / Machine Learning Project Structure
+Thread-Index: AQHdbADNOCP1Abr5EUSubU2fWh+QEQ==
+Date: Wed, 4 Nov 2026 02:05:18 +0000
+Message-ID:
+ <DBBPR04MB605873574223E4879CDB552F81682@DBBPR04MB6058.eurprd04.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_Enabled=True;MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_SiteId=c8e9a369-66cd-47bb-ba38-f36af16e3fa8;MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_SetDate=2026-11-04T02:05:18.179Z;MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_Name=General
+ Information;MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_ContentBits=1;MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_Method=Standard;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=tasnee.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DBBPR04MB6058:EE_|PAXPR04MB9373:EE_
+x-ms-office365-filtering-correlation-id: 9f6eb2a4-6ec5-4555-f5a7-08df3a181355
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|261021121427099003|261021123027099003|261022105027099003|261022115727099003|261021135927099003|261022075727099003|261009223027099003|38070700021|261026140227099003|261028144727099003|261026121527099003|11063799006|5023799004|18002099003|261102123227099003|6133799003|10067099003|56012099006|8096899003|3023799007;
+x-microsoft-antispam-message-info:
+ 0XqLpazPFzqXUyukK1mnOjR8FFPNJmEFdkSgWZ93cb1RrAWU1ZjktTD6TklZRWqhnCBxwLsD3Q3t50MXJ2Km8VrwcrLj+nVU60GWeL0GoGAEkZ8UoAajohfDcI+lZ+KPs+//VtJLIReix1Nr0vmSIFDFy00AViFR/UGrgiRsYxiEildA5u8h9MSpbaCoWuDRAkxesUd0Tx+8d/Gg3YA7I8J2OAoOeTWmxMGkV6h+uqXB1exmG/2wrsOg+Ev8sfYBvomoL25ZIJo5Wlr4jxa90sZAygziVlj6rcFosH4+hWawMZ7IEYmnhNWXrQF30HxXUlaKCqfvHZsWfQkmLgN+VKKhEbGB6XM7MCWgVq4MdoieTxqee9JnQiWgpoEAAIm3WGyzZgHk2xAx580AV6DRPQlMnspeEqwdImygY52+mctGt/UoOYaMaGUrtWb8BBuYCRxUw7iR9hm1SyHyW8UupNRCQeb3d/AUbPrr/GGV6/khWXTjMM6brsQKSXiXqkSIaFfWW1evfF3MU0rULbTuiL/DNP6TCnSTXpbVLIoBEWp7Iv1L60f41EDy2nCS2LbawYewsIIdjFJOPV+FuRdMJ1OGnPe2UfpE8eGmwGv3Illv1srCs2sXO1Vba7TeS6DhJ6cvkGErOLPw9qQnkeWyYOk+lKyQIn7v4aNtVfUXgbjvzPLx74IUWTq0HKxSOmLeOBO6Iele7X/rGUYwIm7bjtNraSe8NJNq+oeazZeM32Y=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:ja;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DBBPR04MB6058.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(261021121427099003)(261021123027099003)(261022105027099003)(261022115727099003)(261021135927099003)(261022075727099003)(261009223027099003)(38070700021)(261026140227099003)(261028144727099003)(261026121527099003)(11063799006)(5023799004)(18002099003)(261102123227099003)(6133799003)(10067099003)(56012099006)(8096899003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-2022-jp?B?VENLQzFETTRMajBVY2xBdlVRaWZHWm5SeHZNZnU5SGU4cEIxS2pUT3lY?=
+ =?iso-2022-jp?B?UWp1dzhvODh5cG9xTDgyWGR1ZTE5ZXY2V2NNY3kvNUthSGpWNjJrNStI?=
+ =?iso-2022-jp?B?ait1UW5nM3hpWmI3WUFzbWNrNHNCc3FWbHk5aG0xSkkxL29mdWhiRkZu?=
+ =?iso-2022-jp?B?ek5kdzFDdW5Na09xMTR2Rkl0L3ZtSjJocDZPdG4wTlVWNFpjRHl2d1NI?=
+ =?iso-2022-jp?B?ckhseXd6OGhncXl5b3NLMGlndmREQVc3OUtkSkJSaFQ1YTNPYW05MVIr?=
+ =?iso-2022-jp?B?YjAvOHVUNlNuZmZIczFjbDJiTHVSeDBOOUtCeVhSd3I0Z2IwNHp1Qlll?=
+ =?iso-2022-jp?B?Y1RkNGpWZExDdVFjUmpjRHdaeVd1VmhjNHRMUTlZeU1rOFBKOXdraXgw?=
+ =?iso-2022-jp?B?VXNUMSs3VkVvWTRDSWNkcmRtSzVGWC95WjlkelBQRDkyOExDRU5xS1A5?=
+ =?iso-2022-jp?B?a2ltWm5uaVNuLzB2djdPakFsWmZRSCt2OVk5UjlnN2xLSTBLZno4MjNC?=
+ =?iso-2022-jp?B?R0tYUmtFeGJGci96ZWRUTVdBbWh1YkEzZnRQNCt2SWtSRUVXWTFTV0pL?=
+ =?iso-2022-jp?B?R25YYThoKzFtR280RU80UVNYeXJ0ak5OQUNxdHh5bjkzSWNtQitqdWtY?=
+ =?iso-2022-jp?B?bzR1eXRHdm54VTRJdENiL1BaOEZkcE9ENERvN0RmN3hBNldmNXZlSE5Z?=
+ =?iso-2022-jp?B?ZnhaR295WlF2T29QcXIyNHEwYTFCS1BRb0F2cVI2Ymx1MmlFTVZtOTRX?=
+ =?iso-2022-jp?B?ZHlVRW5rSUNJWVBKTWRoajNUNVU2ekRWL0FGTmNCbk10TXAwMWMzNUJR?=
+ =?iso-2022-jp?B?cFpZR1duTGh1bCtlTlU5RU5YeFRhQWQ4WGxKRmZJN3RGM3pJNlBwbUZi?=
+ =?iso-2022-jp?B?RkdQeEphMlYwMFIxaGRsUFdqUmNnRFRNblloajdndzRvdWJ1U0R3OERx?=
+ =?iso-2022-jp?B?VUtDVkJ1Z1E2YkN4OHhHZGtjVG1rV3YxaDlrMVM2WXRndDBKU0lxcllw?=
+ =?iso-2022-jp?B?VGc2Y0lXYjJaRWplMnAvbmc5U3BtSFQ4U2lQZmtlc3BmVEREaHB2cEU5?=
+ =?iso-2022-jp?B?K0pNSEtJanlHVFM1SjYyT3dPbnFFTzN0ZHZrc3g2VnM1ckNwcDJvTHI4?=
+ =?iso-2022-jp?B?anFBeWxXM2kzUUh2eGFwQ09wTFdkN3R6V3dxdUNMSGszcjNoN044WVFJ?=
+ =?iso-2022-jp?B?S2w2MHN1TWY4OFJsZXh1bzd6TllMcjFuVHZvcmJreFNES090ajYwZkFQ?=
+ =?iso-2022-jp?B?UnEyZ09oOVdhS0lldnJyOXhuMlpOcjhyZ0RTbWJlOTNIbjVZcE5uaDBa?=
+ =?iso-2022-jp?B?V250RUZrdkhVajNIcmRUaGRoNGhxcE1rNEhJOEdWQjc4TnZMK0p2MW0x?=
+ =?iso-2022-jp?B?eFN0ZkE2ME5sT25QTmVyN0ludk5YSkV0b2NlNFBiNjBNZTBkQmpTWCtz?=
+ =?iso-2022-jp?B?Y1liMGp5QWVOOUpVYTk3Qkp0Yks0dkNlYTJDekt2NU5qMjZvUitpcnJr?=
+ =?iso-2022-jp?B?QmhKNkw1TFQ1d056dTh3REhEbWVJL3I1VHd1eGROaEFRT0x6d3lBYWVu?=
+ =?iso-2022-jp?B?eHQyOG5hTTJpS1hLT3JtQkpHZGlJWTI1Q2premVpYnFHTE9VYUpXbFRE?=
+ =?iso-2022-jp?B?eVpGYmVEKzJxbkYwelFiUnBPbWxzU1oxLzFrays2dUxUaFg5bElNQWhx?=
+ =?iso-2022-jp?B?cUt2TTNNRjJqZnVNdExwY3hJb3YxTFg4YmdYTlVYeDU4b0tEcW5lTy9M?=
+ =?iso-2022-jp?B?ZWc2Y2hZbVZPZjA0Z1lsTDJqTmtkcllqR0JHSi9MNFNGRmV6cVQ2eG1x?=
+ =?iso-2022-jp?B?WTJzU012OUw0cjJoSU1ya1JIQTkwNktWcW1PUGl6RVZwTHJRQnVqN010?=
+ =?iso-2022-jp?B?a2lCcWp6Y2xjbzN3S2dwMHJmOW9QTEM5eEFKaEtOVmFNVFVxWjVyNGFE?=
+ =?iso-2022-jp?B?Qmh3YU5xcGx3dm5Wb1dZZk9RckltVmx2UlJ6R21xSnoxdG90RGtCd2Zq?=
+ =?iso-2022-jp?B?UklYYXphM3FUYzN1S1ZHTFV4TEUwNllYUEFxT05FNnlpMEVGY2xxcEFp?=
+ =?iso-2022-jp?B?M3NtU2NnVjM4Q0l2cVllS2Q1VG1BYnRhTUpVTjhESGNiQlkwZXQwT1RW?=
+ =?iso-2022-jp?B?c3NHSGVVMVlRMUFZZ0dheTdqc2duN2JtejFDOXVVVVUzUlZpdDhaNXFS?=
+ =?iso-2022-jp?B?bGFPZEpuRk5uK3hZSm54SDM1UUtjWmpjYmY0Q2tFQlVvWWlXczlqMVJT?=
+ =?iso-2022-jp?B?bDM4NXN1NHdXWUE3S1phL3c4ZlhVSHU2L0Nid1ExQ2Z3cUNySFNCMVZL?=
+ =?iso-2022-jp?B?YlNTVFZLV3g0NzNJd1lKOVFjdWRUUUZ1YzVtcVhzdU03N3UxdVRXTDJ1?=
+ =?iso-2022-jp?B?QmVVR09UajRXaFlKTEpYR05VMjlVZnNVclpPb0hieWk2Rk5ITG5vSHZT?=
+ =?iso-2022-jp?B?ZDNIdUJiYWZnTXJqbm55Q1BoMGg4TXdaYk1icUFvY1pjbWJKY1Y5YTVB?=
+ =?iso-2022-jp?B?MzA2Ulhs?=
+Content-Type: multipart/alternative;
+	boundary="_000_DBBPR04MB605873574223E4879CDB552F81682DBBPR04MB6058eurp_"
+MIME-Version: 1.0
+X-OriginatorOrg: tasnee.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB6058.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9f6eb2a4-6ec5-4555-f5a7-08df3a181355
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Nov 2026 02:05:18.7827
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: c8e9a369-66cd-47bb-ba38-f36af16e3fa8
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Cbh+I9puyOFagZjTBOLFzjC1+cdbID+DxjE5f8XhhYqHdVYmBUG0gvc0DjiwA5xgJvrhHAPCWTMsxzn1n7adyA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB9373
+
+--_000_DBBPR04MB605873574223E4879CDB552F81682DBBPR04MB6058eurp_
+Content-Type: text/plain; charset="iso-2022-jp"
+Content-Transfer-Encoding: quoted-printable
+
+Classification: Tasnee - General Information
+
+PROJECT_NAME/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B data/
+=1B$B("=1B(B   =1B$B('(!(!=1B(B raw/
+=1B$B("=1B(B   =1B$B('(!(!=1B(B processed/
+=1B$B("=1B(B   =1B$B(&(!(!=1B(B external/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B notebooks/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B src/
+=1B$B("=1B(B   =1B$B('(!(!=1B(B data/
+=1B$B("=1B(B   =1B$B('(!(!=1B(B features/
+=1B$B("=1B(B   =1B$B('(!(!=1B(B models/
+=1B$B("=1B(B   =1B$B('(!(!=1B(B evaluation/
+=1B$B("=1B(B   =1B$B('(!(!=1B(B database/
+=1B$B("=1B(B   =1B$B('(!(!=1B(B services/
+=1B$B("=1B(B   =1B$B(&(!(!=1B(B utils/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B configs/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B models/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B experiments/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B reports/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B app/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B tests/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B docs/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B logs/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B assets/
+=1B$B("=1B(B
+=1B$B('(!(!=1B(B requirements.txt
+=1B$B('(!(!=1B(B README.md
+=1B$B('(!(!=1B(B .gitignore
+=1B$B(&(!(!=1B(B main.py
+
+1. data/
+Stores all datasets.
+Plain Text
+data/
+=1B$B('(!(!=1B(B raw/
+=1B$B('(!(!=1B(B processed/
+=1B$B(&(!(!=1B(B external/
+raw/
+Original untouched data.
+Examples:
+Plain Text
+customers.csv
+stock_prices.csv
+images.zip
+dataset.json
+Never modify.
+________________________________
+processed/
+Cleaned and transformed data.
+Examples:
+Plain Text
+clean_customers.csv
+features.csv
+training_data.csv
+________________________________
+external/
+Third-party datasets.
+Examples:
+Plain Text
+kaggle/
+government_data/
+research_data/
+________________________________
+2. notebooks/
+Exploration and experimentation.
+Plain Text
+notebooks/
+=1B$B('(!(!=1B(B eda.ipynb
+=1B$B('(!(!=1B(B analysis.ipynb
+=1B$B(&(!(!=1B(B experiments.ipynb
+
+Use for:
+
+  *   EDA
+  *   Visualizations
+  *   Quick testing
+  *   Prototyping
+
+________________________________
+3. src/
+Main project code.
+Plain Text
+src/
+Everything important goes here.
+________________________________
+src/data/
+Data operations.
+Plain Text
+src/data/
+=1B$B('(!(!=1B(B loader.py
+=1B$B('(!(!=1B(B cleaner.py
+=1B$B(&(!(!=1B(B preprocessing.py
+Responsibilities:
+
+  *   Load files
+  *   Clean data
+  *   Transform data
+  *   Create datasets
+
+________________________________
+src/features/
+Feature engineering.
+Plain Text
+src/features/
+=1B$B('(!(!=1B(B build_features.py
+=1B$B(&(!(!=1B(B feature_selection.py
+Responsibilities:
+
+  *   Create new features
+  *   Encode categories
+  *   Scaling
+  *   Feature selection
+
+________________________________
+src/models/
+Model implementations.
+Plain Text
+src/models/
+=1B$B('(!(!=1B(B train.py
+=1B$B('(!(!=1B(B predict.py
+=1B$B(&(!(!=1B(B model_factory.py
+Responsibilities:
+
+  *   Train models
+  *   Save models
+  *   Load models
+  *   Perform inference
+
+________________________________
+src/evaluation/
+Performance checking.
+Plain Text
+src/evaluation/
+=1B$B('(!(!=1B(B metrics.py
+=1B$B('(!(!=1B(B validation.py
+=1B$B(&(!(!=1B(B plots.py
+Responsibilities:
+
+  *   Accuracy
+  *   Precision
+  *   Recall
+  *   RMSE
+  *   Confusion matrix
+  *   Charts
+
+________________________________
+src/database/
+Database interaction.
+Plain Text
+src/database/
+=1B$B('(!(!=1B(B connection.py
+=1B$B('(!(!=1B(B schema.sql
+=1B$B(&(!(!=1B(B queries.py
+Responsibilities:
+
+  *   SQL connection
+  *   Create tables
+  *   Insert data
+  *   Retrieve data
+
+________________________________
+src/services/
+Business logic.
+Plain Text
+src/services/
+=1B$B('(!(!=1B(B training_service.py
+=1B$B('(!(!=1B(B prediction_service.py
+=1B$B(&(!(!=1B(B report_service.py
+Responsibilities:
+
+  *   Coordinate multiple modules
+  *   High-level workflows
+
+Think:
+Python
+train_everything()
+generate_report()
+run_pipeline()
+________________________________
+src/utils/
+Utilities.
+Plain Text
+src/utils/
+=1B$B('(!(!=1B(B logger.py
+=1B$B('(!(!=1B(B helpers.py
+=1B$B(&(!(!=1B(B constants.py
+Responsibilities:
+
+  *   Shared functions
+  *   Logging
+  *   Constants
+
+________________________________
+4. configs/
+Configuration files.
+Plain Text
+configs/
+=1B$B('(!(!=1B(B development.yaml
+=1B$B('(!(!=1B(B production.yaml
+=1B$B(&(!(!=1B(B model.yaml
+Store:
+Plain Text
+learning rates
+batch sizes
+API keys
+database settings
+Avoid hardcoding values.
+________________________________
+5. models/
+Saved trained models.
+Plain Text
+models/
+=1B$B('(!(!=1B(B model_v1.pkl
+=1B$B('(!(!=1B(B model_v2.pkl
+=1B$B(&(!(!=1B(B model_v3.pt
+Examples:
+
+  *   Scikit-Learn models
+  *   PyTorch models
+  *   TensorFlow models
+
+________________________________
+6. experiments/
+Track experiments.
+Plain Text
+experiments/
+=1B$B('(!(!=1B(B exp_001/
+=1B$B('(!(!=1B(B exp_002/
+=1B$B(&(!(!=1B(B exp_003/
+Each experiment may contain:
+Plain Text
+metrics.json
+parameters.json
+predictions.csv
+notes.txt
+Useful when comparing approaches.
+________________________________
+7. reports/
+Generated outputs.
+Plain Text
+reports/
+=1B$B('(!(!=1B(B figures/
+=1B$B('(!(!=1B(B tables/
+=1B$B(&(!(!=1B(B pdf/
+Examples:
+Plain Text
+accuracy.png
+summary.pdf
+leaderboard.csv
+________________________________
+8. app/
+User-facing application.
+Examples:
+Plain Text
+app/
+=1B$B('(!(!=1B(B streamlit/
+=1B$B('(!(!=1B(B flask/
+=1B$B(&(!(!=1B(B fastapi/
+Purpose:
+
+  *   Dashboard
+  *   API
+  *   Website
+  *   Prediction interface
+
+________________________________
+9. tests/
+Testing code.
+Plain Text
+tests/
+=1B$B('(!(!=1B(B test_data.py
+=1B$B('(!(!=1B(B test_models.py
+=1B$B(&(!(!=1B(B test_api.py
+
+Purpose:
+
+  *   Verify code works
+  *   Prevent regressions
+
+________________________________
+10. docs/
+Documentation.
+Plain Text
+docs/
+=1B$B('(!(!=1B(B architecture.md
+=1B$B('(!(!=1B(B setup.md
+=1B$B(&(!(!=1B(B api.md
+Purpose:
+
+  *   Explain project
+  *   Setup instructions
+  *   Technical documentation
+
+________________________________
+11. logs/
+Execution logs.
+Plain Text
+logs/
+=1B$B('(!(!=1B(B app.log
+=1B$B(&(!(!=1B(B train.log
+Useful for debugging.
+________________________________
+12. assets/
+Static resources.
+Plain Text
+assets/
+=1B$B('(!(!=1B(B images/
+=1B$B('(!(!=1B(B icons/
+=1B$B(&(!(!=1B(B diagrams/
+Examples:
+
+  *   Screenshots
+  *   Architecture diagrams
+  *   Logos
+
+________________________________
+13. README.md
+Most important file.
+Should contain:
+Plain Text
+Project Description
+Installation
+Usage
+Folder Structure
+Results
+Future Improvements
+License
+________________________________
+14. requirements.txt
+Python dependencies.
+Example:
+Plain Text
+pandas
+numpy
+scikit-learn
+matplotlib
+streamlit
+torch
+________________________________
+15. main.py
+Main project entry point.
+Typical flow:
+Plain Text
+Load Data
+=1B$B"-=1B(B
+Clean Data
+=1B$B"-=1B(B
+Create Features
+=1B$B"-=1B(B
+Train Model
+=1B$B"-=1B(B
+Evaluate
+=1B$B"-=1B(B
+Generate Report
+=1B$B"-=1B(B
+Save Results
+________________________________
+Simple Rule to Remember
+Plain Text
+data/ -> datasets
+src/ -> code
+models/ -> trained models
+experiments/ -> run history
+reports/ -> outputs
+app/ -> user interface
+tests/ -> testing
+docs/ -> documentation
+configs/ -> settings
+logs/ -> logs
+This structure is flexible enough to use for almost all future projects you=
+'ll build, whether it's flood analysis, stock prediction, NLP, computer vis=
+ion, recommender systems, or a full AI application.
+
+
+________________________________
+
+This E-mail contains confidential and/or legally privileged information. It=
+ is intended solely for the use of the individual/entity to whom it was add=
+ressed. It should not be copied, disclosed to, or used by any third party; =
+and the disclosure of its content shall constitute a breach of confidential=
+ity obligations. If you have received this E-mail and/or any attachments re=
+lated to it in error, please immediately delete it and all copies thereof f=
+rom your system. You are also required to notify the sender by reply e-mail=
+ to that effect. The recipient should check this E-mail and any attachments=
+ thereof for the presence of any viruses. TASNEE, and/or its affiliates acc=
+epts no liability for any damage caused by any virus/error transmitted thro=
+ugh this E-mail.
+
+--_000_DBBPR04MB605873574223E4879CDB552F81682DBBPR04MB6058eurp_
+Content-Type: text/html; charset="iso-2022-jp"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-2022-=
+jp">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<div>
+<div style=3D"font-family: Calibri; text-align: left; color: rgb(0, 0, 0); =
+margin-left: 5pt; font-size: 10pt;">
+Classification: Tasnee - General Information</div>
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+PROJECT_NAME/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B data/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B&nbsp;&nbsp; =1B$B('(!(!=1B(B raw/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B&nbsp;&nbsp; =1B$B('(!(!=1B(B processed/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B&nbsp;&nbsp; =1B$B(&(!(!=1B(B external/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B notebooks/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B src/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B&nbsp;&nbsp; =1B$B('(!(!=1B(B data/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B&nbsp;&nbsp; =1B$B('(!(!=1B(B features/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B&nbsp;&nbsp; =1B$B('(!(!=1B(B models/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B&nbsp;&nbsp; =1B$B('(!(!=1B(B evaluation/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B&nbsp;&nbsp; =1B$B('(!(!=1B(B database/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B&nbsp;&nbsp; =1B$B('(!(!=1B(B services/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B&nbsp;&nbsp; =1B$B(&(!(!=1B(B utils/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B configs/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B models/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B experiments/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B reports/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B app/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B tests/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B docs/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B logs/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B assets/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B("=1B(B</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B requirements.txt</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B README.md</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B .gitignore</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B main.py</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>1. data/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Stores all datasets.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+data/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B raw/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B processed/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B external/</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>raw/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Original untouched data.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Examples:</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+customers.csv</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+stock_prices.csv</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+images.zip</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+dataset.json</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Never modify.</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>processed/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Cleaned and transformed data.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Examples:</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+clean_customers.csv</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+features.csv</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+training_data.csv</div>
+</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>external/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Third-party datasets.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Examples:</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+kaggle/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+government_data/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+research_data/</div>
+</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>2. notebooks/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Exploration and experimentation.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+notebooks/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B eda.ipynb</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B analysis.ipynb</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B experiments.ipynb</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+&nbsp;</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Use for:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+EDA</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSe=
+rvice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100,=
+ 192); line-height: 20px;">
+Visualizations</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Apt=
+os_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: r=
+gb(12, 100, 192); line-height: 20px;">
+Quick testing</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Apto=
+s_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rg=
+b(12, 100, 192); line-height: 20px;">
+Prototyping</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>3. src/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Main project code.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+src/</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Everything important goes here.</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>src/data/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Data operations.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+src/data/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B loader.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B cleaner.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B preprocessing.py</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Responsibilities:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+Load files</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_M=
+SFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(1=
+2, 100, 192); line-height: 20px;">
+Clean data</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_M=
+SFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(1=
+2, 100, 192); line-height: 20px;">
+Transform data</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Apt=
+os_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: r=
+gb(12, 100, 192); line-height: 20px;">
+Create datasets</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>src/features/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Feature engineering.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+src/features/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B build_features.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B feature_selection.py</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Responsibilities:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+Create new features</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont=
+, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; col=
+or: rgb(12, 100, 192); line-height: 20px;">
+Encode categories</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, =
+Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color=
+: rgb(12, 100, 192); line-height: 20px;">
+Scaling</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFo=
+ntService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, =
+100, 192); line-height: 20px;">
+Feature selection</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>src/models/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Model implementations.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+src/models/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B train.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B predict.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B model_factory.py</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Responsibilities:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+Train models</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos=
+_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb=
+(12, 100, 192); line-height: 20px;">
+Save models</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_=
+MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(=
+12, 100, 192); line-height: 20px;">
+Load models</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_=
+MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(=
+12, 100, 192); line-height: 20px;">
+Perform inference</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>src/evaluation/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Performance checking.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+src/evaluation/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B metrics.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B validation.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B plots.py</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Responsibilities:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+Accuracy</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSF=
+ontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12,=
+ 100, 192); line-height: 20px;">
+Precision</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MS=
+FontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12=
+, 100, 192); line-height: 20px;">
+Recall</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFon=
+tService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 1=
+00, 192); line-height: 20px;">
+RMSE</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontS=
+ervice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100=
+, 192); line-height: 20px;">
+Confusion matrix</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, A=
+ptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color:=
+ rgb(12, 100, 192); line-height: 20px;">
+Charts</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>src/database/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Database interaction.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+src/database/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B connection.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B schema.sql</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B queries.py</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Responsibilities:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+SQL connection</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Apt=
+os_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: r=
+gb(12, 100, 192); line-height: 20px;">
+Create tables</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Apto=
+s_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rg=
+b(12, 100, 192); line-height: 20px;">
+Insert data</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_=
+MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(=
+12, 100, 192); line-height: 20px;">
+Retrieve data</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>src/services/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Business logic.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+src/services/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B training_service.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B prediction_service.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B report_service.py</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Responsibilities:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+Coordinate multiple modules</li><li style=3D"font-family: Aptos, Aptos_Embe=
+ddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 1=
+1pt; color: rgb(12, 100, 192); line-height: 20px;">
+High-level workflows</li></ul>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Think:</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Python</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+train_everything()</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+generate_report()</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+run_pipeline()</div>
+</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>src/utils/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Utilities.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+src/utils/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B logger.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B helpers.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B constants.py</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Responsibilities:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+Shared functions</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, A=
+ptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color:=
+ rgb(12, 100, 192); line-height: 20px;">
+Logging</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFo=
+ntService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, =
+100, 192); line-height: 20px;">
+Constants</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>4. configs/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Configuration files.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+configs/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B development.yaml</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B production.yaml</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B model.yaml</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Store:</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+learning rates</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+batch sizes</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+API keys</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+database settings</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Avoid hardcoding values.</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>5. models/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Saved trained models.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+models/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B model_v1.pkl</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B model_v2.pkl</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B model_v3.pt</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Examples:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+Scikit-Learn models</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont=
+, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; col=
+or: rgb(12, 100, 192); line-height: 20px;">
+PyTorch models</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Apt=
+os_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: r=
+gb(12, 100, 192); line-height: 20px;">
+TensorFlow models</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>6. experiments/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Track experiments.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+experiments/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B exp_001/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B exp_002/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B exp_003/</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Each experiment may contain:</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+metrics.json</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+parameters.json</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+predictions.csv</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+notes.txt</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Useful when comparing approaches.</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>7. reports/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Generated outputs.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+reports/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B figures/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B tables/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B pdf/</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Examples:</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+accuracy.png</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+summary.pdf</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+leaderboard.csv</div>
+</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>8. app/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+User-facing application.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Examples:</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+app/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B streamlit/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B flask/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B fastapi/</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Purpose:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+Dashboard</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MS=
+FontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12=
+, 100, 192); line-height: 20px;">
+API</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSe=
+rvice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100,=
+ 192); line-height: 20px;">
+Website</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFo=
+ntService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, =
+100, 192); line-height: 20px;">
+Prediction interface</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>9. tests/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Testing code.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+tests/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B test_data.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B test_models.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B test_api.py</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+&nbsp;</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Purpose:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+Verify code works</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, =
+Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color=
+: rgb(12, 100, 192); line-height: 20px;">
+Prevent regressions</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>10. docs/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Documentation.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+docs/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B architecture.md</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B setup.md</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B api.md</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Purpose:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+Explain project</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Ap=
+tos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: =
+rgb(12, 100, 192); line-height: 20px;">
+Setup instructions</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont,=
+ Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; colo=
+r: rgb(12, 100, 192); line-height: 20px;">
+Technical documentation</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>11. logs/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Execution logs.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+logs/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B app.log</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B train.log</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Useful for debugging.</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>12. assets/</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Static resources.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+assets/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B images/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B('(!(!=1B(B icons/</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B(&(!(!=1B(B diagrams/</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Examples:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192); l=
+ine-height: 20px;">
+Screenshots</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_=
+MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(=
+12, 100, 192); line-height: 20px;">
+Architecture diagrams</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192); line-height: 20px;">
+Logos</li></ul>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>13. README.md</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Most important file.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Should contain:</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Project Description</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Installation</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Usage</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Folder Structure</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Results</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Future Improvements</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+License</div>
+</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>14. requirements.txt</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Python dependencies.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Example:</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+pandas</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+numpy</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+scikit-learn</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+matplotlib</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+streamlit</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+torch</div>
+</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>15. main.py</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Main project entry point.</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+Typical flow:</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Load Data</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B"-=1B(B</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Clean Data</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B"-=1B(B</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Create Features</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B"-=1B(B</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Train Model</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B"-=1B(B</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Evaluate</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B"-=1B(B</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Generate Report</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+=1B$B"-=1B(B</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Save Results</div>
+</div>
+<hr style=3D"line-height: 20px;">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+<b>Simple Rule to Remember</b></div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+Plain Text</div>
+<div class=3D"elementToProof">
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+data/ -&gt; datasets</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+src/ -&gt; code</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+models/ -&gt; trained models</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+experiments/ -&gt; run history</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+reports/ -&gt; outputs</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+app/ -&gt; user interface</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+tests/ -&gt; testing</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+docs/ -&gt; documentation</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+configs/ -&gt; settings</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; font-family: Apto=
+s, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif;=
+ font-size: 11pt; color: rgb(12, 100, 192);">
+logs/ -&gt; logs</div>
+</div>
+<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
+margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
+vice, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, =
+192);">
+This structure is flexible enough to use for almost all future projects you=
+'ll build, whether it's flood analysis, stock prediction, NLP, computer vis=
+ion, recommender systems, or a full AI application.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+<br>
+</div>
+<div id=3D"Signature">
+<table role=3D"presentation" cellspacing=3D"0" cellpadding=3D"0" border=3D"=
+0" style=3D"width: 100%; border-collapse: collapse; border-spacing: 0px; bo=
+x-sizing: border-box;">
+<tbody>
+<tr>
+<td style=3D"vertical-align: top;">
+<table role=3D"presentation" cellspacing=3D"0" cellpadding=3D"0" border=3D"=
+0" style=3D"direction: ltr; width: 100%; border-collapse: collapse; border-=
+spacing: 0px; box-sizing: border-box;">
+<tbody>
+<tr>
+<td align=3D"left" style=3D"direction: ltr; vertical-align: top;"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr style=3D"font-size: 11px;  margin-bottom:-1em">
+<p style=3D"font-size: 11px; font-family: Calibri, sans-serif;">This E-mail=
+ contains confidential and/or legally privileged information. It is intende=
+d solely for the use of the individual/entity to whom it was addressed. It =
+should not be copied, disclosed to,
+ or used by any third party; and the disclosure of its content shall consti=
+tute a breach of confidentiality obligations. If you have received this E-m=
+ail and/or any attachments related to it in error, please immediately delet=
+e it and all copies thereof from
+ your system. You are also required to notify the sender by reply e-mail to=
+ that effect. The recipient should check this E-mail and any attachments th=
+ereof for the presence of any viruses. TASNEE, and/or its affiliates accept=
+s no liability for any damage caused
+ by any virus/error transmitted through this E-mail.</p>
+</body>
+</html>
+
+--_000_DBBPR04MB605873574223E4879CDB552F81682DBBPR04MB6058eurp_--

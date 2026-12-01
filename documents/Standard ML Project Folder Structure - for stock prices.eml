@@ -1,0 +1,2448 @@
+Delivered-To: abbasaamir224@gmail.com
+Received: by 2002:a05:6638:1ee7:b0:61d:865:91ec with SMTP id gw7csp1622156jab;
+        Tue, 3 Nov 2026 18:04:32 -0800 (PST)
+X-Received: by 2002:a05:690e:bc8:b0:679:a229:77b3 with SMTP id 956f58d0204a3-67ba5003cbamr10658945d50.38.1793757871911;
+        Tue, 03 Nov 2026 18:04:31 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1793757871; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=PMgRhXfvbBjBoky82Iq/sftGL9Rb2D0vVz5aLtCxJyKs2zcoFsmuwmwDM+ilPAmm0P
+         ET+uOX8kspkcHDPB3U6jpJLMMqCjTAs/1tYbqURJiw5H8hw+gKqhRkp3qCs+VGcup7KT
+         SYZJB7wvdOV9suhRZncvmw5rW8bueqfKyhC3qiSap9NiKPvAb7/udxpFTOCrqpl3NiB1
+         TE1PXSKshOi0Qlbd7wZCLYTt+/wZFtLer8faEO5JcvYPrBhosj3UMg/euadrRB0GVs8I
+         uRsW3NI2NuP5pOhH5DSZjbGcupRA17nZ3fOozSPawMm4F+s7btYJARkDA9PgX7ChB9n3
+         4UyQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:msip_labels:content-language:accept-language
+         :message-id:date:thread-index:thread-topic:subject:to:from
+         :dkim-signature;
+        bh=nZymX2LYE9jSaCn1+my6G9HOQSAsGIDovCeYoqR7D5s=;
+        fh=HTHIVp07OnI9aTz7+kLVWBwsuTJyi4jukck/8/edjS4=;
+        b=UF94+de+XO8kJvPvyielF7uVRikYQFkEosRnVTueJaXP5th4Rl7Yme3l3eqVKtAzcn
+         +Jrc0FGYCQr0833o/E9Zi5esWs+2c7nTx6PK38zX8OIqr9qiXI3DyhgQsiAKrjn7WS89
+         3fiWBhPY6tPHyX6HYSJmHehZQAPiFAYPlRhePhNX/JEZTCOQrPzyLPvluvASaB1sdFg0
+         8HyAYg/mo1wJo8yW3Fhhav0yplUlrq+8rUAqy3mtSTJTb8lguKuzK6EzH38fdwNkDs5S
+         I+UDl2GPsLjaQlBr1S4htfRixC0zYTZaBzTT7VJsaXUL6gUhayguowiQruKnE0YvoNyI
+         hlxQ==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@tasnee.com header.s=selector2 header.b=Ck4g3A1U;
+       arc=pass (i=1 spf=pass spfdomain=tasnee.com dkim=pass dkdomain=tasnee.com dmarc=pass fromdomain=tasnee.com);
+       spf=pass (google.com: domain of a.abbas@tasnee.com designates 2a01:111:f403:c20f::7 as permitted sender) smtp.mailfrom=a.abbas@tasnee.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tasnee.com
+Return-Path: <a.abbas@tasnee.com>
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazlp170130007.outbound.protection.outlook.com. [2a01:111:f403:c20f::7])
+        by mx.google.com with ESMTPS id 956f58d0204a3-67bedf16b76si763779d50.27.2026.11.03.18.04.31
+        for <abbasaamir224@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 03 Nov 2026 18:04:31 -0800 (PST)
+Received-SPF: pass (google.com: domain of a.abbas@tasnee.com designates 2a01:111:f403:c20f::7 as permitted sender) client-ip=2a01:111:f403:c20f::7;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@tasnee.com header.s=selector2 header.b=Ck4g3A1U;
+       arc=pass (i=1 spf=pass spfdomain=tasnee.com dkim=pass dkdomain=tasnee.com dmarc=pass fromdomain=tasnee.com);
+       spf=pass (google.com: domain of a.abbas@tasnee.com designates 2a01:111:f403:c20f::7 as permitted sender) smtp.mailfrom=a.abbas@tasnee.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tasnee.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZRqG2tayTp2z4na4Kp8ztC3RBCHhO46iYI1R0EbmzonOGnMUPvLZWpbo/HD1yoippTLDfddEV1QzAwevMFTo3cMXEkA3PKAvu/HP8yhXUGxKiqKRdD2Ky9wneKP9BjVbCIlbgLA7Qr2cAqjFcisYLHpMEMtTcWKuglztkV/NRFl8eaHwmdk0/GGUCBc3I9+MNUzeoUMhiFsAQob9Si5dasD1mHd0RseXBct0Ks0WH+mhH31POBcNEVWHrBi9teLcN6c9bZfC/osPLvl5pT+wqME/ba1+46gCxBZFGlMCteOomq+mjN5vY73Zcn3/5Pdu8onf2rf4pwyLnTpkRpO3pw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nZymX2LYE9jSaCn1+my6G9HOQSAsGIDovCeYoqR7D5s=;
+ b=B7pXZO3rFSejCow5MfS0FW9PI5Hkqd4Y6vRDxPki1PFpNkpSOd8+unT0Ssv+K8GePxdSzf2MMax7tVraPkpSn2S9AzjkTNzqX/yKFXm9FjISiWMtbV9pUjsYnKk9Bz5dCH6DWPZritTA9dTKPy1gkLs+Y3i66Q9yRwrGiczsaVzTqtjiWKdzHFH+9vl4Rm+rzi+otffblx7R19IReL/8MzelVztqUvhdnedT2Sy8sJgF1LSxekndvlNLpA0oIlxt8Km6SoPjV9OiI/GOMhVV2lSmm61hGx3bUD5TZW2SDU5RDoun6DAvlVVNyY62bG21bv8MV4oq8UI7NeR2cGSqrg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=tasnee.com; dmarc=pass action=none header.from=tasnee.com;
+ dkim=pass header.d=tasnee.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tasnee.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nZymX2LYE9jSaCn1+my6G9HOQSAsGIDovCeYoqR7D5s=;
+ b=Ck4g3A1U0hH41XB0mWgjr27b1HSOsyfnBnHZeCrTBIH9hrPqSUkNgc9H1jSQTb+mJGyBwtfQ5XLabTGXQq4ZwrXCRp/RdjGQmUWNo1oUleZ7+tdClOeXap5FNaShnyH7hzY7+If99YT2Vsn0MFaGwYeiHWibA6L3b+LvPM9vkX7Pc5ifrP+vWXMFByTge5DawJlTFWfA4ejKPxhOg3wDGidXZ/30jgJAJFuclSnVc9VPQBLv6q3W3gm0P8C6iGgd19X+IDDxRC8aB+iVCI4bAIzXgFarmrUHUeH7cfmrPNsbi7pGT6WWh65I3Q+ptgueZvzJ9NuXUQNjSdbCT621og==
+Received: from DBBPR04MB6058.eurprd04.prod.outlook.com (2603:10a6:10:c6::19)
+ by PAXPR04MB9373.eurprd04.prod.outlook.com (2603:10a6:102:2b5::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.569.12; Wed, 4 Nov
+ 2026 02:04:17 +0000
+Received: from DBBPR04MB6058.eurprd04.prod.outlook.com
+ ([fe80::2d33:6dcb:3010:93d2]) by DBBPR04MB6058.eurprd04.prod.outlook.com
+ ([fe80::2d33:6dcb:3010:93d2%6]) with mapi id 15.21.0569.011; Wed, 4 Nov 2026
+ 02:04:17 +0000
+From: Aamir Abbas <a.abbas@tasnee.com>
+To: Aamir Abbas <abbasaamir224@gmail.com>
+Subject: Standard ML Project Folder Structure - for stock prices
+Thread-Topic: Standard ML Project Folder Structure - for stock prices
+Thread-Index: AQHdbAB6QKC5NAhifU+LSqJ7UGkUGw==
+Date: Wed, 4 Nov 2026 02:04:17 +0000
+Message-ID:
+ <DBBPR04MB6058D11643B75018138AA50081682@DBBPR04MB6058.eurprd04.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_Enabled=True;MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_SiteId=c8e9a369-66cd-47bb-ba38-f36af16e3fa8;MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_SetDate=2026-11-04T02:04:16.600Z;MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_Name=General
+ Information;MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_ContentBits=1;MSIP_Label_24c259a0-60b7-4f01-a4ff-bac7e8efbd52_Method=Standard;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=tasnee.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DBBPR04MB6058:EE_|PAXPR04MB9373:EE_
+x-ms-office365-filtering-correlation-id: cd756925-4d00-475a-2ced-08df3a17eea7
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|261021130227099003|261021121427099003|261021123027099003|261022105027099003|261022115727099003|261022113327099003|261021135927099003|261022075727099003|261009223027099003|38070700021|261026130827099003|261026140227099003|261028144727099003|261026121527099003|11063799006|18002099003|261102123227099003|6133799003|10067099003|56012099006|8096899003|3023799007;
+x-microsoft-antispam-message-info:
+ vTiqj2JGQnmwRylQ7QM2bTq/fjJjDqphsudk7EiAMyqbDYH0oMi5Qgi4V9iHCdDzNtfg9YPWkg7cBMIMtJq5lfFRHf+7rKn571jHlKaieCHtcggZV3qNxJqeVOku1nvKwXiPdr8aiy4UpwFCW6BVv7fCpPKcOy7+9A94WtA3QTAt6gtVEfP5LrrtZqYAPL1B/EVx2jppU4RNrucSH/dMnikt/WlYkC5hA1G73ysAWp9hkWG8U6B8I3evke5sA+Hf55ZiRLRbh8RaN0h5kAnNeMQY2oOwUqhDlEfRfiZvnChgtDqBM5YjfM9rrA6VcO2eayePGMTqbSB1deAn60ofUjLqaKLTjectVbXbcL44cImWqjlrdRU8hG3SdQJqL36KJjbR/jkLC41kKzP+Ed2D/jq66C5+XjF9U5/sOpbKshvxFWVRE5pPoA7rz0kwYSIv+yV0HbiEOH0su63CRC17ni2tFocSuuek/JvaHmg9dOBAHgpFFxLmZwwmZpwZ0e8H3ZpP6nZuJYPZJa4ea/m3uWITEPRDFOrUWgnJJei9jX+FYnsjrWCP8fQZ7GW0ryCmYngMB7/u9AAzbdklBFVFUH9ZvO/DkebbC6sU6vjzILp62A+9dKx61INgDOoBO43DRP+KPn22o3Zn+8KdR9dZx0EVy7tBHxK5eOITyDiFAPCN94vY2sHNPK5MkPUAjA4AA0FLYkwTCCyTCYj8vVNf/wFNIu4LZQzGPdi5CJRrK5U=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DBBPR04MB6058.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(261021130227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022115727099003)(261022113327099003)(261021135927099003)(261022075727099003)(261009223027099003)(38070700021)(261026130827099003)(261026140227099003)(261028144727099003)(261026121527099003)(11063799006)(18002099003)(261102123227099003)(6133799003)(10067099003)(56012099006)(8096899003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?koi8-r?Q?k3gb9eu1WhIarNxUPlWSGKkfyHg/RzHgDGZCA937LNtafbrhyHR0Vei2MJFC3J?=
+ =?koi8-r?Q?dUA3qghUSB/g/FX1r1MM6wwfWiVVE1kJ8a2D5qLRu/8oOGrb5TqHG36wm2lmS3?=
+ =?koi8-r?Q?/57RCLJv6TyLSrOM8Z+o/pSXJ8rKrgFl/RqguavS/qYgOE56U93Y0zttVF+Nqj?=
+ =?koi8-r?Q?2H0gerk96x9BugCNLTuVBr2pof0ztNAIyoeODIpMF6DthPakjJUMipNgb9xXNs?=
+ =?koi8-r?Q?Rmo7pRWyi/Ew07NanlIL1jItWP8AJuychWU2RPn6a3+GAKVdmsQXVuDTyC1Suq?=
+ =?koi8-r?Q?QAQ8dQ/myFjepEtuKkP96w5FJUN/wVv/MrgqtFNp1F27penz3pLGnRUWNrybip?=
+ =?koi8-r?Q?paVWKmPTodv52WodGt67GHK+oIijhIT5tQB9MqPwCtT57quzxqLRe2w9TUzerd?=
+ =?koi8-r?Q?seXDgVyS8cJqr2gSZSAjMJZo5voMw69XACfvSbLPqVniWdbpREldGBSs7wtKJQ?=
+ =?koi8-r?Q?p66utNAYy0s4kjlvHRFIgFaBJYMP9p7oEkhQAD590H8p5wZlndMs5nst7bxzmr?=
+ =?koi8-r?Q?SBD9ZJmY8OodmGz6Sj7Kcu/3Yh1wByonkloT7vtHmbTZdtUJqJ3ydJGdSqvtpA?=
+ =?koi8-r?Q?puQ1IC3+UkAelCTmtME2mwFGGqPrhuYbcVfrotZbMFQjAUOlbdObtbdekWLicx?=
+ =?koi8-r?Q?+mPQUidvnGnf91yuCoYsB2hmUWbKrtG1yWeHqKeNegy/LdMlUb1AI1cbpAQQ+X?=
+ =?koi8-r?Q?SwOrUQmPZVFPAZwQPYTJ4meTELQmCCYUMondQcKCd2CFTexiQae9KjRb7g8IHO?=
+ =?koi8-r?Q?aL2cU6x4o/9Gxx9kDbmRJRMjw4YxudZBcVdd+cZADGXUq2xtKzi56By2lyo74v?=
+ =?koi8-r?Q?dJLHqxd/wGji0SsWrpuMFjXeNF2X7/DzdfbHWJI3q+kG9E3wOl/2ntnnWt90Ws?=
+ =?koi8-r?Q?zVi6lUHvhnk6RDwCs6hLm5ZQQgtW2yNktmlE/YtvNBypW5HdKRO4BU01kryPmN?=
+ =?koi8-r?Q?Yt1yjd4+iPZyelJY1S5b792KE2kzVad5C5HL+D3OGv0KBUtfh7OL3JBLT0OHps?=
+ =?koi8-r?Q?zdTXjXFayrqYRNHLR6BzH2yuFDElGF4BMRyYnDkHAYzOR4d1NLpROxFOfNiAO6?=
+ =?koi8-r?Q?7RG71pZQX6Xgep0x2LYCSyZt9mey+VBDVQVKE9rstkhLlaX8c2swoY3kV++Sb/?=
+ =?koi8-r?Q?MFFpxuONpW/1DHiBpDk6Nw6hssE72gYEwzoCvGVd9SXAKaCFZHR5sYRiaoE42i?=
+ =?koi8-r?Q?pItIZjny+hm0EAhphvP8N8CWwZPP5WG2KetTP9APuiO+/V7HxvCVVwV8ZS4UFE?=
+ =?koi8-r?Q?ASIWTZUq+xFIzpXpbpKeEuuxBJkXR1h8HuJT/NCOVqlHWFy5+ZONwHQcwDC050?=
+ =?koi8-r?Q?HUJE6UM4nA1+vE247L3RlAzLh7Zk64i9s0tEhq3UbtBvKvScbYgvZQCDBEDavf?=
+ =?koi8-r?Q?z2HU33v5vXuXMAlLo9WdmE2yIMRD4bD6Om1R3Hdb7A1KdVQ0MFyu+wa6TFlKlG?=
+ =?koi8-r?Q?npNfrWFgQBo5SRCMfi5eGJymWWu5zcey/CWn1gOjxEEkT3LXDtNnTCgRkJpfSP?=
+ =?koi8-r?Q?mKwR49nzs6WesuPLtF1L5ZliNoYFzJqlTDDJ+GycJa0wT9+zmdL/na5hmx/YGe?=
+ =?koi8-r?Q?CWMZg4NgtFA2ilnj+OkM7TrDwPrYd05W5kGiiJ7A+vg2jAhyu6tBRh3etEHv56?=
+ =?koi8-r?Q?lRaK+1TB3FApyiKdYC+XxFS9yFvW3zXzBLGBCT2XQevt07muEt1Pc3?=
+Content-Type: multipart/alternative;
+	boundary="_000_DBBPR04MB6058D11643B75018138AA50081682DBBPR04MB6058eurp_"
+MIME-Version: 1.0
+X-OriginatorOrg: tasnee.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB6058.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cd756925-4d00-475a-2ced-08df3a17eea7
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Nov 2026 02:04:17.1873
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: c8e9a369-66cd-47bb-ba38-f36af16e3fa8
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: C9Td2u886zjBeE1UbQW5au6HtVH9fAGJBe970IQc2wIw+ES8hwtDhGXNsleYSnTAE+X6A3zrfTES9jZ5cmByzw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB9373
+
+--_000_DBBPR04MB6058D11643B75018138AA50081682DBBPR04MB6058eurp_
+Content-Type: text/plain; charset="koi8-r"
+Content-Transfer-Encoding: quoted-printable
+
+Classification: Tasnee - General Information
+
+STOCK PREDICTION / MACHINE LEARNING PROJECT STRUCTURE
+stock-prediction-benchmark/
+=81
+=86=80=80 data/
+=81 =86=80=80 raw/
+=81 =86=80=80 processed/
+=81 =84=80=80 external/
+=81
+=86=80=80 notebooks/
+=81
+=86=80=80 src/
+=81 =86=80=80 data/
+=81 =86=80=80 features/
+=81 =86=80=80 models/
+=81 =86=80=80 evaluation/
+=81 =86=80=80 database/
+=81 =84=80=80 utils/
+=81
+=86=80=80 configs/
+=81
+=86=80=80 models/
+=81
+=86=80=80 experiments/
+=81
+=86=80=80 reports/
+=81
+=86=80=80 streamlit_app/
+=81
+=86=80=80 tests/
+=81
+=86=80=80 logs/
+=81
+=86=80=80 requirements.txt
+=81
+=86=80=80 README.md
+=81
+=84=80=80 main.py
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+DATA
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+data/raw/
+----------
+Purpose:
+Store original downloaded datasets.
+Examples:
+
+  *
+AAPL.csv
+  *
+TSLA.csv
+  *
+NVDA.csv
+
+Rule:
+Never modify these files.
+
+data/processed/
+----------------
+Purpose:
+Store cleaned and transformed datasets.
+Examples:
+
+  *
+missing value handled
+  *
+scaled data
+  *
+feature engineered data
+
+Files:
+
+  *
+aapl_features.csv
+  *
+tsla_features.csv
+
+data/external/
+---------------
+Purpose:
+Store third-party datasets.
+Examples:
+
+  *
+Kaggle datasets
+  *
+Economic indicators
+  *
+Sentiment datasets
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+NOTEBOOKS
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+notebooks/
+-----------
+Purpose:
+Exploration and experimentation.
+Examples:
+
+  *
+eda.ipynb
+  *
+feature_analysis.ipynb
+  *
+model_comparison.ipynb
+
+Rule:
+Not production code.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+SRC (MAIN PROJECT CODE)
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+src/data/
+-----------
+Purpose:
+Data loading and preprocessing.
+Files:
+downloader.py
+
+  *
+Download data from APIs
+
+loader.py
+
+  *
+Load CSV files
+
+cleaner.py
+
+  *
+Missing values
+  *
+Duplicates
+  *
+Data formatting
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+FEATURE ENGINEERING
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+src/features/
+--------------
+Purpose:
+Create features for models.
+Files:
+indicators.py
+
+  *
+SMA
+  *
+EMA
+  *
+RSI
+  *
+MACD
+  *
+Bollinger Bands
+  *
+Returns
+  *
+Volatility
+
+sequence_builder.py
+
+  *
+Build sequences for LSTM
+  *
+Convert history into training samples
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+MODEL IMPLEMENTATIONS
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+src/models/
+------------
+Purpose:
+Store model code.
+Files:
+linear_regression.py
+knn.py
+random_forest.py
+xgboost_model.py
+lstm.py
+model_factory.py
+
+  *
+Select correct model automatically
+
+Example:
+get_model("rf")
+get_model("lstm")
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+EVALUATION
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+src/evaluation/
+----------------
+Purpose:
+Evaluate model performance.
+metrics.py
+
+  *
+MAE
+  *
+RMSE
+  *
+MAPE
+  *
+R=9D
+
+compare_models.py
+
+  *
+Compare all model results
+
+plots.py
+
+  *
+Actual vs Predicted
+  *
+Residuals
+  *
+Learning Curves
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+DATABASE
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+src/database/
+--------------
+Purpose:
+Store experiments and predictions.
+Files:
+db.py
+
+  *
+Database connection
+
+schema.sql
+
+  *
+Table definitions
+
+tracking.py
+
+  *
+Store experiment history
+
+Suggested Tables:
+stocks
+models
+predictions
+metrics
+experiments
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+UTILITY FUNCTIONS
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+src/utils/
+-----------
+Purpose:
+Reusable helper code.
+Files:
+logger.py
+config.py
+io.py
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+CONFIGURATION FILES
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+configs/
+----------
+Purpose:
+Store adjustable settings.
+Examples:
+lstm.yaml
+random_forest.yaml
+xgboost.yaml
+Example Contents:
+epochs: 100
+batch_size: 32
+learning_rate: 0.001
+Benefits:
+Change settings without touching code.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+SAVED MODELS
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+models/
+---------
+Purpose:
+Store trained models.
+Examples:
+rf_v1.pkl
+knn_v1.pkl
+lstm_v1.pt
+Rule:
+Keep separate from source code.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+EXPERIMENT TRACKING
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+experiments/
+--------------
+Purpose:
+Track model runs.
+Example:
+experiments/
+=86=80=80 exp_001/
+=86=80=80 exp_002/
+=84=80=80 exp_003/
+Inside:
+metrics.json
+parameters.json
+predictions.csv
+Benefits:
+Compare previous experiments.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+REPORTS
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+reports/
+----------
+Purpose:
+Store generated results.
+reports/figures/
+
+  *
+Charts
+  *
+Graphs
+
+reports/tables/
+
+  *
+metrics.csv
+  *
+leaderboard.csv
+
+reports/pdf/
+
+  *
+summary reports
+  *
+generated reports
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+STREAMLIT APPLICATION
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+streamlit_app/
+---------------
+Purpose:
+User interface.
+Files:
+Home.py
+Predict.py
+Compare.py
+Dashboard.py
+Functions:
+Predict.py
+
+  *
+Select stock
+  *
+Select model
+  *
+Predict prices
+
+Compare.py
+
+  *
+Compare model metrics
+
+Dashboard.py
+
+  *
+Charts
+  *
+Historical performance
+  *
+Experiment summaries
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+TESTING
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+tests/
+--------
+Purpose:
+Verify project reliability.
+Files:
+test_features.py
+test_models.py
+test_database.py
+Benefit:
+Catch bugs early.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+LOGGING
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+logs/
+-------
+Purpose:
+Store execution logs.
+Examples:
+train.log
+app.log
+Useful for debugging.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+MAIN ENTRY POINT
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+main.py
+Purpose:
+Run project from one place.
+Example Menu:
+
+  1.
+Download Data
+  2.
+Preprocess Data
+  3.
+Train Models
+  4.
+Evaluate Results
+  5.
+Save Models
+  6.
+Generate Reports
+  7.
+Launch Dashboard
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+SUGGESTED TECHNOLOGY STACK
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+Core:
+
+  *
+Python
+  *
+Pandas
+  *
+NumPy
+
+Machine Learning:
+
+  *
+Scikit-Learn
+  *
+XGBoost
+
+Deep Learning:
+
+  *
+PyTorch
+
+Database:
+
+  *
+SQLite
+
+Visualization:
+
+  *
+Matplotlib
+  *
+Seaborn
+  *
+Plotly
+
+Application:
+
+  *
+Streamlit
+
+Data Source:
+
+  *
+yfinance
+
+Version Control:
+
+  *
+Git
+  *
+GitHub
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+MODELS TO COMPARE
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+  1.
+Linear Regression
+  2.
+KNN Regressor
+  3.
+Random Forest Regressor
+  4.
+XGBoost Regressor
+  5.
+LSTM
+
+Final Goal:
+Build a complete stock forecasting platform that:
+
+  *
+Downloads stock data
+  *
+Trains multiple models
+  *
+Tracks experiments
+  *
+Stores predictions
+  *
+Compares performance
+  *
+Saves trained models
+  *
+Generates reports
+  *
+Provides a Streamlit dashboard
+
+
+
+________________________________
+
+This E-mail contains confidential and/or legally privileged information. It=
+ is intended solely for the use of the individual/entity to whom it was add=
+ressed. It should not be copied, disclosed to, or used by any third party; =
+and the disclosure of its content shall constitute a breach of confidential=
+ity obligations. If you have received this E-mail and/or any attachments re=
+lated to it in error, please immediately delete it and all copies thereof f=
+rom your system. You are also required to notify the sender by reply e-mail=
+ to that effect. The recipient should check this E-mail and any attachments=
+ thereof for the presence of any viruses. TASNEE, and/or its affiliates acc=
+epts no liability for any damage caused by any virus/error transmitted thro=
+ugh this E-mail.
+
+--_000_DBBPR04MB6058D11643B75018138AA50081682DBBPR04MB6058eurp_
+Content-Type: text/html; charset="koi8-r"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dkoi8-r">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<div>
+<div style=3D"font-family: Calibri; text-align: left; color: rgb(0, 0, 0); =
+margin-left: 5pt; font-size: 10pt;">
+Classification: Tasnee - General Information</div>
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(12, 100, 192);">
+STOCK PREDICTION / MACHINE LEARNING PROJECT STRUCTURE</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+stock-prediction-benchmark/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 data/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81 =86=80=80 raw/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81 =86=80=80 processed/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81 =84=80=80 external/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 notebooks/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 src/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81 =86=80=80 data/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81 =86=80=80 features/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81 =86=80=80 models/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81 =86=80=80 evaluation/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81 =86=80=80 database/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81 =84=80=80 utils/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 configs/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 models/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 experiments/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 reports/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 streamlit_app/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 tests/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 logs/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 requirements.txt</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 README.md</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=81</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=84=80=80 main.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"1">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">DATA</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+data/raw/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+----------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Store original downloaded datasets.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Examples:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">AAPL.csv</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">TSLA.csv</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">NVDA.csv</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Rule:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Never modify these files.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+data/processed/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+----------------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Store cleaned and transformed datasets.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Examples:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">missing value handled</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">scaled data</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">feature engineered data</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Files:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">aapl_features.csv</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">tsla_features.csv</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+data/external/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+---------------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Store third-party datasets.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Examples:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Kaggle datasets</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Economic indicators</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Sentiment datasets</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"2">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">NOTEBOOKS</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+notebooks/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+-----------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Exploration and experimentation.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Examples:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">eda.ipynb</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">feature_analysis.ipynb</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">model_comparison.ipynb</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Rule:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Not production code.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"3">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">SRC (MAIN PROJECT CODE)</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+src/data/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+-----------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Data loading and preprocessing.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Files:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+downloader.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Download data from APIs</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+loader.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Load CSV files</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+cleaner.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Missing values</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Duplicates</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Data formatting</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"4">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">FEATURE ENGINEERING</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+src/features/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+--------------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Create features for models.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Files:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+indicators.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">SMA</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">EMA</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">RSI</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">MACD</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Bollinger Bands</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Returns</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Volatility</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+sequence_builder.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Build sequences for LSTM</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Convert history into training samples</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"5">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">MODEL IMPLEMENTATIONS</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+src/models/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+------------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Store model code.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Files:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+linear_regression.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+knn.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+random_forest.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+xgboost_model.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+lstm.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+model_factory.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Select correct model automatically</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Example:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+get_model(&quot;rf&quot;)</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+get_model(&quot;lstm&quot;)</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"6">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">EVALUATION</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+src/evaluation/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+----------------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Evaluate model performance.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+metrics.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">MAE</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">RMSE</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">MAPE</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">R=9D</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+compare_models.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Compare all model results</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+plots.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Actual vs Predicted</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Residuals</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Learning Curves</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"7">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">DATABASE</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+src/database/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+--------------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Store experiments and predictions.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Files:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+db.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Database connection</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+schema.sql</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Table definitions</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+tracking.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Store experiment history</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Suggested Tables:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+stocks</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+models</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+predictions</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+metrics</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+experiments</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"8">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">UTILITY FUNCTIONS</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+src/utils/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+-----------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Reusable helper code.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Files:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+logger.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+config.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+io.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"9">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">CONFIGURATION FILES</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+configs/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+----------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Store adjustable settings.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Examples:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+lstm.yaml</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+random_forest.yaml</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+xgboost.yaml</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Example Contents:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+epochs: 100</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+batch_size: 32</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+learning_rate: 0.001</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Benefits:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Change settings without touching code.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"10">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">SAVED MODELS</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+models/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+---------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Store trained models.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Examples:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+rf_v1.pkl</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+knn_v1.pkl</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+lstm_v1.pt</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Rule:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Keep separate from source code.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"11">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">EXPERIMENT TRACKING</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+experiments/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+--------------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Track model runs.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Example:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+experiments/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 exp_001/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=86=80=80 exp_002/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=84=80=80 exp_003/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Inside:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+metrics.json</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+parameters.json</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+predictions.csv</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Benefits:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Compare previous experiments.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"12">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">REPORTS</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+reports/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+----------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Store generated results.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+reports/figures/</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Charts</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Graphs</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+reports/tables/</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">metrics.csv</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">leaderboard.csv</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+reports/pdf/</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">summary reports</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">generated reports</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"13">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">STREAMLIT APPLICATION</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+streamlit_app/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+---------------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+User interface.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Files:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Home.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Predict.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Compare.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Dashboard.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Functions:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Predict.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Select stock</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Select model</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Predict prices</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Compare.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Compare model metrics</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Dashboard.py</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Charts</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Historical performance</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Experiment summaries</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"14">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">TESTING</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+tests/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+--------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Verify project reliability.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Files:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+test_features.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+test_models.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+test_database.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Benefit:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Catch bugs early.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"15">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">LOGGING</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+logs/</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+-------</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Store execution logs.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Examples:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+train.log</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+app.log</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Useful for debugging.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"16">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">MAIN ENTRY POINT</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<div role=3D"presentation">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D</div>
+</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+main.py</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Purpose:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Run project from one place.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Example Menu:</div>
+<ol start=3D"1">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Download Data</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Preprocess Data</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Train Models</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Evaluate Results</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Save Models</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Generate Reports</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Launch Dashboard</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+SUGGESTED TECHNOLOGY STACK</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Core:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Python</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Pandas</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">NumPy</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Machine Learning:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Scikit-Learn</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">XGBoost</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Deep Learning:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">PyTorch</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Database:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">SQLite</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Visualization:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Matplotlib</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Seaborn</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Plotly</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Application:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Streamlit</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Data Source:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">yfinance</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Version Control:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Git</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">GitHub</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+MODELS TO COMPARE</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</d=
+iv>
+<ol start=3D"1">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Linear Regression</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">KNN Regressor</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Random Forest Regressor</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">XGBoost Regressor</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">LSTM</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Final Goal:</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+Build a complete stock forecasting platform that:</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);">
+<div role=3D"presentation">Downloads stock data</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Trains multiple models</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Tracks experiments</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Stores predictions</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Compares performance</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Saves trained models</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Generates reports</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 19=
+2);">
+<div role=3D"presentation">Provides a Streamlit dashboard</div>
+</li></ul>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb(12, 100, 192);"=
+>
+<br>
+</div>
+<div id=3D"Signature">
+<table role=3D"presentation" cellspacing=3D"0" cellpadding=3D"0" border=3D"=
+0" style=3D"width: 100%; box-sizing: border-box; border-collapse: collapse;=
+ border-spacing: 0px;">
+<tbody>
+<tr>
+<td style=3D"vertical-align: top;">
+<table role=3D"presentation" cellspacing=3D"0" cellpadding=3D"0" border=3D"=
+0" style=3D"direction: ltr; width: 100%; box-sizing: border-box; border-col=
+lapse: collapse; border-spacing: 0px;">
+<tbody>
+<tr>
+<td align=3D"left" style=3D"direction: ltr; vertical-align: top;">
+<table role=3D"presentation" cellspacing=3D"0" cellpadding=3D"0" border=3D"=
+0" style=3D"direction: ltr; box-sizing: border-box; border-collapse: collap=
+se; border-spacing: 0px;">
+<tbody>
+<tr>
+<td align=3D"left" style=3D"direction: ltr; padding-top: 15px; vertical-ali=
+gn: top;">
+<div style=3D"direction: ltr; font-family: Aptos, Aptos_EmbeddedFont, Aptos=
+_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; color: rgb=
+(12, 100, 192);">
+<br>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr style=3D"font-size: 11px;  margin-bottom:-1em">
+<p style=3D"font-size: 11px; font-family: Calibri, sans-serif;">This E-mail=
+ contains confidential and/or legally privileged information. It is intende=
+d solely for the use of the individual/entity to whom it was addressed. It =
+should not be copied, disclosed to,
+ or used by any third party; and the disclosure of its content shall consti=
+tute a breach of confidentiality obligations. If you have received this E-m=
+ail and/or any attachments related to it in error, please immediately delet=
+e it and all copies thereof from
+ your system. You are also required to notify the sender by reply e-mail to=
+ that effect. The recipient should check this E-mail and any attachments th=
+ereof for the presence of any viruses. TASNEE, and/or its affiliates accept=
+s no liability for any damage caused
+ by any virus/error transmitted through this E-mail.</p>
+</body>
+</html>
+
+--_000_DBBPR04MB6058D11643B75018138AA50081682DBBPR04MB6058eurp_--
