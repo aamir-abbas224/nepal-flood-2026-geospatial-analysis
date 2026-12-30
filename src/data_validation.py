@@ -3,6 +3,8 @@ import pandas as pd
 import requests
 import json
 from pathlib import Path
+import numpy as np
+from pandas.errors import EmptyDataError
 
 # %%
 PROJECT_ROOT = Path.cwd().parent
@@ -46,7 +48,6 @@ links: dict = {
     "Waterways": "https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_FLOOD/waterways/hot_flood_npl_waterways_osm.geojson",
 }
 
-
 # %%
 def get_key(links: dict, pos: int) -> str:
     """A helper function to get individual links
@@ -59,35 +60,41 @@ def get_key(links: dict, pos: int) -> str:
         str: return the key value which is link
     """
 
-    if pos < 0 or pos > len(links):
-        return f"Out of range: {pos}"
+    if  not isinstance(pos,int) or isinstance(pos, bool):
+        raise ValueError(f"Invalid argument for pos, got {type(pos)}")
+
+    if pos < 0 or pos >= len(links):
+        return f"Invalid/Out of range: {pos}"
 
     key = list(links.keys())
 
     return links.get(key[pos], "Not found")
 
-
 # %%
 get_key(links, 1)
 
 # %%
-#  use to check status code by sending request to each link in the link dictionary
+def get_link_data(link: str):
+    """For sending request and extracting json data from provided link
 
+    Args:
+        link (str): a valid link address
 
-def get_link_status(link: str):
-
+    Returns:
+        Any: This may return a dictionary , list , string or any combination combined
+    """
     res = requests.get(link)
 
     if res.status_code == 200:
         print("Success from site data status code!")
-        return res.json()  # to parse json files
+
+        return res.json()
 
     else:
-        print(f"Request failed with status code : {res.status_code}")
-
+        return f"Request failed with status code : {res.status_code}"
 
 # %%
-def get_files(filename: dict):
+def get_files(filename: dict) -> None:
     """A helper function to send request to each link and get json files and saves them to 'NEPAL_FLOOD_DATA'
 
     Args:
@@ -97,20 +104,18 @@ def get_files(filename: dict):
 
     for name, link in filename.items():
         # download the data
-        raw_data = get_link_status(link)
+        raw_data = get_link_data(link)
 
         # Creates filename from dictionary keys
         filename = name.replace(" ", "_")
 
         # save the json files in FOLDER_NAME
-
         file_path = NEPAL_FLOOD_DATA / f"{filename}.json"
 
         with open(f"{file_path}", "w") as f:
             json.dump(raw_data, f, indent=4)
 
         print(f"Successfully saved : {filename}.json ")
-
 
 # %%
 def fetch_files(link):
@@ -119,8 +124,6 @@ def fetch_files(link):
     Args:
         link (dict): a dictionary containing links
 
-    Returns:
-        _type_: None
     """
     try:
         files = get_files(link)  # calling get file function
@@ -129,14 +132,9 @@ def fetch_files(link):
     except Exception as e:
         print(f"Unexpected Error occurred while saving {e}")
 
-
 # %%
 def get_all_file():
-    """A helper function that extracts data and saves them
-
-    Returns:
-        _type_: _description_
-    """
+    """A helper function that extracts data and saves them"""
     all_files = []
 
     try:
@@ -152,11 +150,9 @@ def get_all_file():
     except Exception as e:
         print(f"Failed to get file : {e}")
 
-
 # %%
-fetch_files(links)
-files = get_all_file()
-
+"fetch_files(links)"
+"files = get_all_file()"
 
 # %%
 def data_transforming_pipeline(files):
@@ -183,8 +179,8 @@ def data_transforming_pipeline(files):
 
             row = {
                 **(feature.get("properties") or {}),
-                "geometry_type": geometry.get("type"),
-                "coordinates": geometry.get("coordinates"),
+                "geometry_type": geometry.get("type", np.nan),
+                "coordinates": geometry.get("coordinates", np.nan),
             }
             rows.append(row)
 
@@ -203,27 +199,46 @@ def data_transforming_pipeline(files):
 
         print(f"Saved: {clean_file_name} | Rows: {len(df)}")
 
+# %%
+# all_clean_files = data_transforming_pipeline(files)
 
 # %%
-all_clean_files = data_transforming_pipeline(files)
+def save_to_clean(link: dict = links) -> str | None:
+    """_summary_
 
-# %%
-# accessing uncleaned csv files from folder
-dataset_name = list(links.keys())[1].replace(" ", "_")
+    Args:
+        link (dict): a dict of links . Default to Links
 
-transformed_folder_path = TRANSFORMED_FOLDER / f"transformed_{dataset_name}.csv"
+    Raises:
+        TypeError: if link is not an instance of dict
 
-# %%
-# to saving data in the cleaned folder after accessing the above code
+    Returns:
+        str | None: None if np arg for link is given  else a message of completion
+    """
+    if not link:
+        return None
 
-cleaned_dataset_name = list(links.keys())[1].replace(" ", "_")
+    if not isinstance(link, (dict)):
+        raise TypeError(
+            f"Invalid arg for links! Got {type(links).__name__}, expected dict."
+        )
 
-cleaned_folder_path = CLEAN_FOLDER_PATH / f"cleaned_{cleaned_dataset_name}.csv"
+    CLEAN_FOLDER_PATH.mkdir(parents=True, exist_ok=True)
 
-df = pd.read_csv(transformed_folder_path)
+    for raw in link:
+        clean_name = raw.replace(" ", "_")
 
-df.to_csv(cleaned_folder_path, index=False, encoding="utf-8")
+        transformed_path = TRANSFORMED_FOLDER / f"transformed_{clean_name}.csv"
+        cleaned_path = CLEAN_FOLDER_PATH / f"cleaned_{clean_name}.csv"
 
+        if not transformed_path.exists():
+            print(f"Warning: {transformed_path} not found. Skipping.")
+            continue
+
+        df = pd.read_csv(transformed_path)
+        df.to_csv(cleaned_path, index=False, encoding="utf-8")
+
+    return f"File saved"
 
 # %%
 # master file for unclean data
@@ -240,59 +255,124 @@ df_list = [pd.read_csv(files) for files in all_csv_paths]
 master_df = pd.concat(df_list, ignore_index=True, sort=True)
 
 master_df.to_csv(UNCLEAN_MASTER_NEPAL_PATH, index=False, encoding="utf-8")
+
 # %%
 df = pd.read_csv(UNCLEAN_MASTER_NEPAL_PATH)
 
 # %%
-# 1. Get the raw memory usage Series
-mem_series = df.memory_usage(deep=True)
-
-# 2. Check its type to ensure it's a Pandas Series
-print(type(mem_series))
-
-# 3. Sum it manually if the attribute is missing for some reason
-total_bytes = sum(mem_series)
-total_mb = total_bytes / (1024**2)
-print(f"{total_mb:.2f} MB")
+class MissingColumnError(Exception):
+    pass
 
 # %%
-df.info()
+def validate_dataframe(dataset: pd.DataFrame):
+    if not isinstance(dataset, pd.DataFrame):
+        raise TypeError(
+            f"Invalid type for dataset! got {type(dataset).__name__}, expected Dataframe"
+        )
+
+    if dataset.empty:
+        raise EmptyDataError(f"the provided {dataset} is empty!")
 
 # %%
-# below pattern was recognized when cleaning of individual files was done and 'name_en' , 'name_latin' as well as 'name_ne' has been dropped
+def fill_name_column(
+    dataset: pd.DataFrame,
+    fill_in: str = "name",
+    column_names: list[str] = ["name_latin", "name_en", "name_ne"],
+    in_place: bool = False,
+) -> pd.DataFrame:
+    """This function fills the "name" column in the dataset with the column_names provided.
 
-df["name"] = df["name"].fillna(df["name_en"])
-df["name"] = df["name"].fillna(df["name_latin"])
-df["name"] = df["name"].fillna(df["name_ne"])
+    Args:
+        dataset (pd.DataFrame): a pandas dataframe
+        fill_in (str, optional): The target column to fill in with column_names. Defaults to "name".
+        column_names (list[str], optional): the columns value to be filled into 'fill_in'. Defaults to ['name_latin',"name_en","name_ne"].
+        in_place (bool, optional): To alter the dataset in memory just like "inplace". Defaults to False.
 
-df.drop(columns=["name_latin", "name_ne", "name_en"], inplace=True)
+    Raises:
+        TypeError: If "fill_in" is not string, column_names is not a list or in_place is not a bool
+        MissingColumnError (custom error): If the "fill_in" column is not available in the dataset provided
+    """
+    validate_dataframe(dataset)
 
+    if fill_in not in dataset.columns:
+        raise MissingColumnError(
+            f"The provided column {fill_in} does not exits in the {dataset}"
+        )
+
+    if not isinstance(fill_in, str):
+        raise TypeError(
+            f'Invalid arg for "fill_in" provided! got {type(fill_in)} expected str '
+        )
+
+    if not isinstance(column_names, list):
+        raise TypeError(
+            f"Invalid arg provided for 'column_names', got {type(column_names).__name__}"
+        )
+
+    if not isinstance(in_place, bool):
+        raise TypeError(
+            f'Invalid arg for "in_place" provided! got {type(in_place)} ,expected bool '
+        )
+
+    for names in column_names:
+        dataset[fill_in] = dataset[fill_in].fillna(dataset[names])
+
+    dataset.drop(columns=column_names, inplace=in_place)
+
+    return dataset
 
 # %%
-# filling them with 'Not Applicable' as during concatenation such columns ended with missing values
+def fill_data(
+    dataset: pd.DataFrame,
+    column_name: list = [
+        "adm0_pcode",
+        "adm0_name",
+        "adm1_pcode",
+        "adm1_name",
+        "adm2_pcode",
+        "adm2_name",
+        "adm3_pcode",
+        "adm3_name",
+    ],
+) -> str:
+    """Fills the provided columns with "Not Applicable" in the given dataset
 
-df["adm0_pcode"] = df["adm0_pcode"].fillna("Not Applicable")
-df["adm0_name"] = df["adm0_name"].fillna("Not Applicable")
-df["adm1_pcode"] = df["adm1_pcode"].fillna("Not Applicable")
-df["adm1_name"] = df["adm1_name"].fillna("Not Applicable")
+    The function returns a message if dataset is empty !
 
-df["adm2_pcode"] = df["adm2_pcode"].fillna("Not Applicable")
-df["adm2_name"] = df["adm2_name"].fillna("Not Applicable")
-df["adm3_pcode"] = df["adm3_pcode"].fillna("Not Applicable")
-df["adm3_name"] = df["adm3_name"].fillna("Not Applicable")
+    Args:
+        dataset (pd.DataFrame): a pandas dataframe
+        column_name (list, optional): The list of column names. Defaults to ["adm0_pcode","adm0_name","adm1_pcode","adm1_name","adm2_pcode","adm2_name","adm3_pcode","adm3_name"].
 
+    Raises:
+        TypeError: If dataset is not pandas dataframe and if or column_name is not a list
 
-# during individual cleaning , all the below columns were missing and had no meaningful impact not any interpretation could be made of them
-df.drop(columns=["adm4_pcode", "adm4_name"], inplace=True)
+    Returns:
+        str: a message of completion
+    """
 
+    validate_dataframe(dataset)
+
+    if not isinstance(column_name, list):
+        raise TypeError(
+            f"Unexpected arg provided for column_name, got {type(column_name).__name__}"
+        )
+
+    for names in column_name:
+        if names not in dataset.columns:
+            print(f"Warning: {names} not found. Skipping.")
+            continue
+
+        dataset[names] = dataset[names].fillna("Not Applicable")
+
+    return f"Operation completed"
 
 # %%
-# the below code is to check the origin of a specific column in the master data
+"""# the below code is to check the origin of a specific column in the master data
 # the purpose of finding the source is to determine and make better judgement of handling a specific column
 
 header_list = [col for col in df.columns]
 
-target_num = 88
+target_num = 10
 
 target = header_list[target_num]  # index of the list to be changed for specific target
 
@@ -310,327 +390,366 @@ for path in all_csvs:
         )
         break
 else:
-    print("No such column was found in any transformed files")
+    print("No such column was found in any transformed files")"""
 
 # %%
-df
+def search_column_origin(
+    dataset: pd.DataFrame, target: int, path: Path = TRANSFORMED_FOLDER
+) -> dict[str, list[str]]:
+    """This function searches the provided column as integer value from the dataset being used/provided
+
+    Args:
+        dataset (pd.DataFrame): a pandas dataframe
+        target (int): an integer value of the dataset column. please note that it starts from 0
+        path (Path, optional): the path containing csv to search the column. Defaults to TRANSFORMED_FOLDER.
+
+    Raises:
+        TypeError: if path is not Path(pathlib) or if target is not an integer value
+        IndexError: if target value is less than 0 or greater or equal to length of columns in dataset
+
+    Returns:
+        dict[str,list[str]]: dict = {'column name' : [list of file names]}
+    """
+
+    validate_dataframe(dataset)
+
+    if not isinstance(target, int) or target < 0:
+        raise TypeError(
+            f"Invalid arg for target provided! got {type(target).__name__}, expected int"
+        )
+
+    header_list = list(dataset.columns)
+
+    if target < 0 or target >= len(header_list):
+        raise IndexError(
+            f"Target index {target} out of range (0 to {len(header_list) - 1})."
+        )
+
+    if not isinstance(path, Path):
+        raise TypeError(
+            f"Invalid arg for path provided, got {type(path)} expected Path"
+        )
+
+    target_col = header_list[target]
+
+    all_csv = path.glob("*.csv")
+
+    search = {}
+
+    for path in all_csv:
+        if "MASTER" in path.stem.upper():
+            continue
+
+        columns = pd.read_csv(
+            path, nrows=0
+        ).columns  # nrows : tells pandas to read only column header and not rows
+
+        if target_col in columns:
+            clean_name = path.stem.replace("_", " ").title()
+            search.setdefault(target_col, []).append(clean_name)
+
+    return search
 
 # %%
-
+search_column_origin(df, 10)
 
 # %%
-# Width
-df["width"] = df["width"].fillna("Not Provided")
-df["width"] = df["width"].str.replace(" m", "", regex=False)
-
-# Waterway
-df["waterway"] = df["waterway"].fillna("not provided")
-df["waterway"] = df["waterway"].str.title()
-df["waterway"] = df["waterway"].str.replace("_", " ")
-
-# Water
-df["water"] = df["water"].fillna("not provided")
-df["water"] = df["water"].str.title()
-
-df["was_building_levels"] = df["was_building_levels"].fillna("not provided")
-
-# Tunnel
-df["tunnel"] = df["tunnel"].fillna("not provided")
-df["tunnel"] = df["tunnel"].str.title()
-
-# Tourism
-df["tourism"] = df["tourism"].fillna("not provided")
-df["tourism"] = df["tourism"].str.title()
-df["tourism"] = df["tourism"].str.replace("_", " ")
-
-df["total_contributors"] = df["total_contributors"].fillna("Not Provided")
-
-df.drop(columns="surface", inplace=True)
-
-# Status
-df["status_original"] = df["status_original"].fillna("not provided")
-df["status_original"] = df["status_original"].str.title()
-
-df["project_url"] = df["project_url"].fillna("Not Provided")
-
-df["status"] = df["status"].fillna("Not Provided")
-df["status"] = df["status"].str.title()
-
-df["source"] = df["source"].fillna("Not Provided")
-
-# Shop
-df["shop"] = df["shop"].fillna("Not Provided")
-df["shop"] = df["shop"].str.title()
-
-df["rooms"] = df["rooms"].fillna("Not Provided")
-
-# River
-df["river"] = df["river"].fillna("Not Provided")
-df["river"] = df["river"].str.title()
-
-df.drop(columns="railway", inplace=True)
-
-df["province"] = df["province"].fillna("Not Provided")
-df["priority"] = df["priority"].fillna("Not Provided")
-df["population"] = df["population"].fillna("Not Provided")
-
-# Place
-df["place"] = df["place"].fillna("Not Provided")
-df["place"] = df["place"].str.title()
-
-df["phone"] = df["phone"].fillna("Not Provided")
-df["percent_validated"] = df["percent_validated"].fillna("Not Provided")
-df["percent_mapped"] = df["percent_mapped"].fillna("Not Provided")
-
-# Organisation
-df["organisation"] = df["organisation"].str.upper()
-df["organisation"] = df["organisation"].fillna("not provided")
-df["organisation"] = df["organisation"].str.replace("NOT PROVIDED", "Not Provided")
-
-# Operator type
-df["operator_type"] = df["operator_type"].fillna("not provided")
-df["operator_type"] = df["operator_type"].str.title()
-
-# Name
-df["name"] = df["name"].fillna(df["name_en"])
-df["name"] = df["name"].fillna(df["name_latin"])
-df["name"] = df["name"].fillna(df["name_ne"])
-df["name"] = df["name"].fillna("Not Provided")
-
-df.drop(columns=["name_latin", "name_ne", "name_en"], inplace=True)
-
-# Remove unwanted index columns
-df.drop(columns=["Unnamed: 0.1", "Unnamed: 0"], inplace=True)
-
-df["access"] = df["access"].fillna("Unspecified")
-df["active_mappers"] = df["active_mappers"].fillna("Not Provided")
-
-# Address
-df["addr_city"] = df["addr_city"].fillna("not provided")
-df["addr_city"] = df["addr_city"].str.title()
-
-df["addr_full"] = df["addr_full"].fillna("Not Provided")
-df["addr_housenumber"] = df["addr_housenumber"].fillna("Not Provided")
-
-df["addr_street"] = df["addr_street"].str.title()
-df["addr_street"] = df["addr_street"].fillna("Not available")
-
-# Administrative information
-df["adm0_pcode"] = df["adm0_pcode"].fillna("Not Applicable")
-df["adm0_name"] = df["adm0_name"].fillna("Not Applicable")
-
-df["adm1_pcode"] = df["adm1_pcode"].fillna("Not Applicable")
-df["adm1_name"] = df["adm1_name"].fillna("Not Applicable")
-
-df["adm2_pcode"] = df["adm2_pcode"].fillna("Not Applicable")
-df["adm2_name"] = df["adm2_name"].fillna("Not Applicable")
-
-df["adm3_pcode"] = df["adm3_pcode"].fillna("Not Applicable")
-df["adm3_name"] = df["adm3_name"].fillna("Not Applicable")
-
-# adm4 columns were missing during individual cleaning and had no meaningful
-# impact on interpretation
-df.drop(columns=["adm4_pcode", "adm4_name"], inplace=True)
-
-# Aeroway
-df["aeroway"] = df["aeroway"].fillna("Not Provided")
-df["aeroway"] = df["aeroway"].str.title()
-
-# Amenity
-df["amenity"] = df["amenity"].fillna("Not Provided")
-df["amenity"] = df["amenity"].str.replace("_", " ")
-df["amenity"] = df["amenity"].str.title()
-
-df["area_sq_km"] = df["area_sq_km"].fillna("Not Provided")
-df["beds"] = df["beds"].fillna("Not Provided")
-df["blockage"] = df["blockage"].fillna("Not Provided")
-
-df["bridge"] = df["bridge"].fillna("Not Applicable")
-
-# Bridge structure
-df["bridge_structure"] = df["bridge_structure"].fillna("Not Provided")
-df["bridge_structure"] = df["bridge_structure"].str.replace("-", " ")
-df["bridge_structure"] = df["bridge_structure"].str.title()
-
-df["buffer_meters"] = df["buffer_meters"].fillna("Not Applicable")
-
-# Building
-df["building"] = df["building"].fillna("Not Provided")
-df["building"] = df["building"].str.title()
-
-# Campaign
-df["campaign"] = df["campaign"].str.replace(
-    "2026 Nepal Floods", "Nepal Flood 2026", regex=False
-)
-df["campaign"] = df["campaign"].fillna("Nepal Flood 2026")
-
-df["capacity_mw"] = df["capacity_mw"].fillna("Not Applicable")
-df["capacity_persons"] = df["capacity_persons"].fillna("Not Provided")
-
-# Extract information from changeset_comment
-df["project_id"] = df["changeset_comment"].str.extract(r"(\d+)")
-df["event"] = df["changeset_comment"].str.extract(r"#(nepal-flood-[\w+]+)")
-df["action_taken"] = df["changeset_comment"].str.extract(r"(Added/updated .+)")
-
-df.drop(columns="changeset_comment", inplace=True)
-
-df["action_taken"] = df["action_taken"].str.title()
-df["event"] = df["event"].str.replace("-", " ")
-df["event"] = df["event"].str.title()
-
-df["project_id"] = df["project_id"].fillna("Not Provided")
-df["action_taken"] = df["action_taken"].fillna("Not Provided")
-df["event"] = df["event"].fillna("Not Provided")
-
-# Country
-df["country"] = df["country"].fillna("Nepal")
-df["country"] = df["country"].str.replace("['Nepal']", "Nepal", regex=False)
-
-df["covered"] = df["covered"].fillna("Not Provided")
-
-# Extract creation date and time
-df["creation_date"] = df["created"].str.extract(r"(\d+-\d+-\d+)T")
-df["creation_time"] = df["created"].str.extract(r"T(\d+:\d+:\d+)")
-df["creation_time_zone"] = df["created"].str.extract(r"([+-]\d{2}:\d{2}|Z)$")
-
-df["creation_date"] = df["creation_date"].fillna("Not Provided")
-df["creation_time"] = df["creation_time"].fillna("Not Provided")
-df["creation_time_zone"] = df["creation_time_zone"].fillna("Not Provided")
-
-df.drop(columns="created", inplace=True)
-df.drop(columns="id", inplace=True)
-
-# Damage information
-df["damage_date"] = df["damage_date"].fillna("Not Provided")
-df["damage_event"] = df["damage_event"].fillna("Not Provided")
-
-df["damage_type"] = df["damage_type"].fillna("not provided")
-df["damage_type"] = df["damage_type"].str.title()
-
-df["damaged_building"] = df["damaged_building"].fillna("not provided")
-df["damaged_building"] = df["damaged_building"].str.title()
-
-df["depth"] = df["depth"].fillna("Not Provided")
-
-# Destroyed features
-df["destroyed_amenity"] = df["destroyed_amenity"].fillna("Not Provided")
-df["destroyed_amenity"] = df["destroyed_amenity"].str.title()
-df["destroyed_amenity"] = df["destroyed_amenity"].str.replace("_", " ")
-
-df["destroyed_bridge"] = df["destroyed_bridge"].fillna("not provided")
-df["destroyed_bridge"] = df["destroyed_bridge"].str.title()
-
-df["destroyed_building"] = df["destroyed_building"].fillna("Not Provided")
-df["destroyed_building"] = df["destroyed_building"].str.title()
-
-df["destroyed_highway"] = df["destroyed_highway"].fillna("not provided")
-df["destroyed_highway"] = df["destroyed_highway"].str.title()
-
-df.drop(columns="is_in", inplace=True)
-
-df["destroyed_waterway"] = df["destroyed_waterway"].fillna("not provided")
-df["destroyed_waterway"] = df["destroyed_waterway"].str.title()
-
-# Difficulty and district
-df["difficulty"] = df["difficulty"].fillna("not provided")
-df["difficulty"] = df["difficulty"].str.title()
-
-df["district"] = df["district"].fillna("not provided")
-df["district"] = df["district"].str.title()
-
-# Extract due date and time
-due_original = df["due_date"]
-
-df["due_date"] = due_original.str.extract(r"(\d+-\d+-\d+)T")
-df["due_time"] = due_original.str.extract(r"T(\d+:\d+:\d+)")
-df["due_time_zone"] = due_original.str.extract(r"([+-]\d{2}:\d{2}|Z)$")
-
-df["due_date"] = df["due_date"].fillna("Not Provided")
-df["due_time"] = df["due_time"].fillna("Not Provided")
-df["due_time_zone"] = df["due_time_zone"].fillna("Not Provided")
-
-df["emergency"] = df["emergency"].fillna("Not Provided")
-
-df["emergency_helipad"] = df["emergency_helipad"].fillna("not provided")
-df["emergency_helipad"] = df["emergency_helipad"].str.title()
-
-df["end_date"] = df["end_date"].fillna("Not Provided")
-
-df["feature_type"] = df["feature_type"].fillna("not provided")
-df["feature_type"] = df["feature_type"].str.title()
-
-df["bridge"] = df["bridge"].str.title()
-
-df["healthcare"] = df["healthcare"].fillna("Not Provided")
-df["healthcare_speciality"] = df["healthcare_speciality"].fillna("Not Provided")
-
-# Highway
-df["highway"] = df["highway"].fillna("Not Provided")
-df["highway"] = df["highway"].str.title()
-
-# Land use
-df["landuse"] = df["landuse"].fillna("Not Provided")
-df["landuse"] = df["landuse"].str.title()
-
-# Extract last updated date and time
-df["last_updated_date"] = df["last_updated"].str.extract(r"(\d+-\d+-\d+)T")
-df["last_updated_time"] = df["last_updated"].str.extract(r"T(\d+:\d+:\d+)")
-df["last_updated_time_zone"] = df["last_updated"].str.extract(r"([+-]\d{2}:\d{2}|Z)$")
-
-df["last_updated_date"] = df["last_updated_date"].fillna("Not Provided")
-df["last_updated_time"] = df["last_updated_time"].fillna("Not Provided")
-df["last_updated_time_zone"] = df["last_updated_time_zone"].fillna("Not Provided")
-
-df.drop(columns="last_updated", inplace=True)
-
-df["layer"] = df["layer"].fillna("Not Provided")
-
-# Leisure
-df["leisure"] = df["leisure"].fillna("Not Provided")
-df["leisure"] = df["leisure"].str.title()
-
-df["length_m"] = df["length_m"].fillna("Not Provided")
-
-# Location
-df["location"] = df["location"].str.title()
-df["location"] = df["location"].fillna("Not Provided")
-
-# Man-made features
-df["man_made"] = df["man_made"].fillna("Not Provided")
-df["man_made"] = df["man_made"].str.replace("_", " ")
-df["man_made"] = df["man_made"].str.title()
-
-df["mapping_types"] = df["mapping_types"].fillna("Not Provided")
-df["maxweight"] = df["maxweight"].fillna("Not Provided")
-df["municipality"] = df["municipality"].fillna("Not Provided")
-
-# Natural features
-df["natural"] = df["natural"].fillna("Not Provided")
-df["natural"] = df["natural"].str.title()
-
-df["natural_class"] = df["natural_class"].fillna("Not Provided")
-df["natural_class"] = df["natural_class"].str.title()
-
-df["network"] = df["network"].fillna("Not Provided")
-
-# Opening hours
-df["open_days"] = df["opening_hours"].str.extract(r"(\w+-\w+)")
-df["open_time"] = df["opening_hours"].str.findall(r"(\d+:\d+-\d+:\d+)")
-
-df["open_days"] = df["open_days"].str.replace("Su", "Sunday")
-df["open_days"] = df["open_days"].str.replace("Mo", "Monday")
-df["open_days"] = df["open_days"].str.replace("Th", "Thursday")
-df["open_days"] = df["open_days"].str.replace("Fr", "Friday")
-
-df["open_days"] = df["open_days"].fillna("Not Provided")
-df["open_time"] = df["open_time"].fillna("Not Provided")
-df["opening_hours"] = df["opening_hours"].fillna("Not Provided")
-
-# Operator
-df["operator"] = df["operator"].fillna("not provided")
-df["operator"] = df["operator"].str.title()
-
+def clean_dataset(
+    dataset: pd.DataFrame,
+    plain_not_provided: list[str] = [
+        "was_building_levels",
+        "total_contributors",
+        "project_url",
+        "source",
+        "rooms",
+        "province",
+        "priority",
+        "population",
+        "phone",
+        "percent_validated",
+        "percent_mapped",
+        "active_mappers",
+        "addr_full",
+        "addr_housenumber",
+        "area_sq_km",
+        "beds",
+        "blockage",
+        "capacity_persons",
+        "covered",
+        "damage_date",
+        "damage_event",
+        "depth",
+        "emergency",
+        "end_date",
+        "healthcare",
+        "healthcare_speciality",
+        "layer",
+        "length_m",
+        "mapping_types",
+        "maxweight",
+        "municipality",
+        "network",
+        "opening_hours",
+    ],
+    not_applicable: list[str] = [
+        "adm0_pcode",
+        "adm0_name",
+        "adm1_pcode",
+        "adm1_name",
+        "adm2_pcode",
+        "adm2_name",
+        "adm3_pcode",
+        "adm3_name",
+        "buffer_meters",
+        "capacity_mw",
+    ],
+    slug_title: list[str] = [
+        "waterway",
+        "tourism",
+        "amenity",
+        "bridge_structure",
+        "destroyed_amenity",
+        "man_made",
+    ],
+    simple_title: list[str] = [
+        "water",
+        "tunnel",
+        "status_original",
+        "status",
+        "shop",
+        "river",
+        "place",
+        "operator_type",
+        "addr_city",
+        "aeroway",
+        "building",
+        "damage_type",
+        "damaged_building",
+        "destroyed_bridge",
+        "destroyed_building",
+        "destroyed_highway",
+        "destroyed_waterway",
+        "difficulty",
+        "district",
+        "emergency_helipad",
+        "feature_type",
+        "highway",
+        "landuse",
+        "leisure",
+        "location",
+        "natural",
+        "natural_class",
+        "operator",
+    ],
+    drop_cols: list[str] = [
+        "name_latin",
+        "name_ne",
+        "name_en",
+        "adm4_pcode",
+        "adm4_name",
+        "surface",
+        "railway",
+        "Unnamed: 0.1",
+        "Unnamed: 0",
+        "changeset_comment",
+        "created",
+        "last_updated",
+        "id",
+        "is_in",
+    ],
+) -> str:
+    """Cleans, standardizes missing values, formats text, and drops unused columns in the given dataset.
+
+    Safely skips columns that do not exist in the provided DataFrame and prints a warning.
+
+    Args:
+        dataset (pd.DataFrame): A pandas DataFrame to clean in place.
+        plain_not_provided (list[str], optional): Columns filled with "Not Provided".
+        not_applicable (list[str], optional): Columns filled with "Not Applicable".
+        slug_title (list[str], optional): Columns replacing "_" or "-" with spaces, filled with "Not Provided", and Title Cased.
+        simple_title (list[str], optional): Columns filled with "Not Provided" and Title Cased.
+        drop_cols (list[str], optional): Columns to drop if present.
+
+    Raises:
+        TypeError: If dataset is not a valid pandas DataFrame or any column list arg is not a list.
+
+    Returns:
+        str: A message of completion.
+    """
+    validate_dataframe(dataset)
+
+    for arg_name, arg_val in [
+        ("plain_not_provided", plain_not_provided),
+        ("not_applicable", not_applicable),
+        ("slug_title", slug_title),
+        ("simple_title", simple_title),
+        ("drop_cols", drop_cols),
+    ]:
+        if not isinstance(arg_val, list):
+            raise TypeError(
+                f"Unexpected arg provided for {arg_name}, got {type(arg_val).__name__}"
+            )
+
+    # 1. Coalesce 'name' from fallback columns
+    if "name" in dataset.columns:
+        for fallback in ["name_en", "name_latin", "name_ne"]:
+            if fallback in dataset.columns:
+                dataset["name"] = dataset["name"].fillna(dataset[fallback])
+        dataset["name"] = dataset["name"].fillna("Not Provided")
+    else:
+        print("Warning: name not found. Skipping.")
+
+    # 2. Fill "Not Provided" only
+    for col in plain_not_provided:
+        if col not in dataset.columns:
+            print(f"Warning: {col} not found. Skipping.")
+            continue
+        dataset[col] = dataset[col].fillna("Not Provided")
+
+    # 3. Fill "Not Applicable"
+    for col in not_applicable:
+        if col not in dataset.columns:
+            print(f"Warning: {col} not found. Skipping.")
+            continue
+        dataset[col] = dataset[col].fillna("Not Applicable")
+
+    # 4. Replace "_" or "-" with space + Fill "Not Provided" + Title Case
+    for col in slug_title:
+        if col not in dataset.columns:
+            print(f"Warning: {col} not found. Skipping.")
+            continue
+        dataset[col] = (
+            dataset[col]
+            .fillna("Not Provided")
+            .str.replace(r"[_-]", " ", regex=True)
+            .str.title()
+        )
+
+    # 5. Fill "Not Provided" + Title Case
+    for col in simple_title:
+        if col not in dataset.columns:
+            print(f"Warning: {col} not found. Skipping.")
+            continue
+        dataset[col] = dataset[col].fillna("Not Provided").str.title()
+
+    # 6. Special/column specific rules
+    if "width" in dataset.columns:
+        dataset["width"] = (
+            dataset["width"].fillna("Not Provided").str.replace(" m", "", regex=False)
+        )
+    else:
+        print("Warning: width not found. Skipping.")
+
+    if "organisation" in dataset.columns:
+        dataset["organisation"] = (
+            dataset["organisation"].str.upper().fillna("Not Provided")
+        )
+    else:
+        print("Warning: organisation not found. Skipping.")
+
+    if "access" in dataset.columns:
+        dataset["access"] = dataset["access"].fillna("Unspecified")
+    else:
+        print("Warning: access not found. Skipping.")
+
+    if "addr_street" in dataset.columns:
+        dataset["addr_street"] = (
+            dataset["addr_street"].str.title().fillna("Not Available")
+        )
+    else:
+        print("Warning: addr_street not found. Skipping.")
+
+    if "bridge" in dataset.columns:
+        dataset["bridge"] = dataset["bridge"].fillna("Not Applicable").str.title()
+    else:
+        print("Warning: bridge not found. Skipping.")
+
+    if "campaign" in dataset.columns:
+        dataset["campaign"] = (
+            dataset["campaign"]
+            .str.replace("2026 Nepal Floods", "Nepal Flood 2026", regex=False)
+            .fillna("Nepal Flood 2026")
+        )
+    else:
+        print("Warning: campaign not found. Skipping.")
+
+    if "country" in dataset.columns:
+        dataset["country"] = (
+            dataset["country"]
+            .fillna("Nepal")
+            .str.replace("['Nepal']", "Nepal", regex=False)
+        )
+    else:
+        print("Warning: country not found. Skipping.")
+
+    if "changeset_comment" in dataset.columns:
+        comment = dataset["changeset_comment"].astype("string")
+        dataset["project_id"] = comment.str.extract(r"(\d+)")[0].fillna("Not Provided")
+        dataset["event"] = (
+            comment.str.extract(r"#(nepal-flood-[\w+]+)")[0]
+            .str.replace("-", " ", regex=False)
+            .str.title()
+            .fillna("Not Provided")
+        )
+        dataset["action_taken"] = (
+            comment.str.extract(r"(Added/updated .+)")[0]
+            .str.title()
+            .fillna("Not Provided")
+        )
+    else:
+        print("Warning: changeset_comment not found. Skipping.")
+
+    for src_col, prefix in [
+        ("created", "creation"),
+        ("last_updated", "last_updated"),
+        ("due_date", "due"),
+    ]:
+        if src_col in dataset.columns:
+            s = dataset[src_col].astype("string")
+            dataset[f"{prefix}_date"] = s.str.extract(r"(\d+-\d+-\d+)T")[0].fillna(
+                "Not Provided"
+            )
+            dataset[f"{prefix}_time"] = s.str.extract(r"T(\d+:\d+:\d+)")[0].fillna(
+                "Not Provided"
+            )
+            dataset[f"{prefix}_time_zone"] = s.str.extract(r"([+-]\d{2}:\d{2}|Z)$")[
+                0
+            ].fillna("Not Provided")
+        else:
+            print(f"Warning: {src_col} not found. Skipping.")
+
+    if "opening_hours" in dataset.columns:
+        days = dataset["opening_hours"].str.extract(r"(\w+-\w+)")[0]
+        for short, full in {
+            "Su": "Sunday",
+            "Mo": "Monday",
+            "Th": "Thursday",
+            "Fr": "Friday",
+        }.items():
+            days = days.str.replace(short, full, regex=False)
+        dataset["open_days"] = days.fillna("Not Provided")
+        dataset["open_time"] = (
+            dataset["opening_hours"]
+            .str.findall(r"(\d+:\d+-\d+:\d+)")
+            .fillna("Not Provided")
+        )
+    else:
+        print("Warning: opening_hours not found. Skipping.")
+
+    # 7. Drop unused columns safely
+    for col in drop_cols:
+        if col not in dataset.columns:
+            print(f"Warning: {col} not found. Skipping drop.")
+            continue
+        dataset.drop(columns=[col], inplace=True)
+
+    return "Operation completed"
+
+# %%
+clean_dataset(df) # optional args are skipped
 
 # %%
 # saving the cleaned master file to clean_folder_path
 df.to_csv(CLEAN_MASTER_NEPAL_PATH, index=False)
+
+

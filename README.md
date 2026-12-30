@@ -1,7 +1,7 @@
 # Nepal Flood 2026: Humanitarian Geospatial Data Analysis
 
 - [Nepal Flood 2026: Humanitarian Geospatial Data Analysis](#nepal-flood-2026-humanitarian-geospatial-data-analysis)
-  - [Quick Overview & Findings](#quick-overview--findings)
+  - [Quick Overview \& Findings](#quick-overview--findings)
   - [Overview](#overview)
   - [Research Objectives](#research-objectives)
   - [Project Structure](#project-structure)
@@ -13,7 +13,7 @@
   - [Exploratory Data Analysis](#exploratory-data-analysis)
     - [Data Constraint Graph](#data-constraint-graph)
     - [Infrastructure Damage/Destroyed Graph](#infrastructure-damagedestroyed-graph)
-  - [Amenities Recorded](#amenities-recorded)
+    - [Amenities Recorded](#amenities-recorded)
   - [Key Findings](#key-findings)
   - [Limitations and Challenges](#limitations-and-challenges)
   - [Conclusion](#conclusion)
@@ -34,8 +34,6 @@
     
   * **200m buffer zone:** The dataset includes a 200-metre buffer outside the actual flood area, so being listed in the dataset doesn't mean a building or bridge
  was actually flooded.
-
-  * **Uneven damage reports:** Out of **[Z]** mapped features, **[X]** were marked damaged and **[Y]** destroyed, though detail levels vary a lot between bridges, schools, hospitals, and houses.
     
   * **Outdated entries:** Some records don't match the August 26, 2026 flood timeline and appear to be older map data.
   
@@ -259,3 +257,7 @@ Soon to be added : a application dashboard using `Streamlit` for instant analysi
 - Added supporting Python modules under `src/`.
 - Added .gitattributes to fix `.png` images
 - Added `requirements.txt` for easier environment setup.
+**Version 1.1**
+- Refactored data-cleaning logic into reusable, independent functions.
+- Added strict type/column & dataset validation and descriptive error messages.
+- Fixed pipeline execution flow for combining and saving the master dataset.
