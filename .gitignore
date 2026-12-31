@@ -1,29 +1,58 @@
 
-# Virtual environment
-.venv/
-venv/
-
 # Python cache
 __pycache__/
 *.py[cod]
+*$py.class
 
-# Jupyter
+# IDE / Editor settings
+.vscode/
+.idea/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter checkpoints
 .ipynb_checkpoints/
+
+# Downloaded datasets
+data/raw/*
+data/processed/*
+data/reports/
+
+# Generated exports
+exports/*
 
 # Environment variables and secrets
 .env
 .env.*
 
-# IDE settings
-.vscode/
+# Allow example environment configuration
+!.env.example
 
-# Dataset files
-data/
-
-# documents (miscelleneous)
-documents/
-
-# Generated files
-*.log
+# OS files
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# Miscellaneous
+commands.txt
+
+# Ruff
+.ruff_cache/
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Black
+.black/

@@ -257,6 +257,7 @@ Soon to be added : a application dashboard using `Streamlit` for instant analysi
 - Added supporting Python modules under `src/`.
 - Added .gitattributes to fix `.png` images
 - Added `requirements.txt` for easier environment setup.
+
 **Version 1.1**
 - Refactored data-cleaning logic into reusable, independent functions.
 - Added strict type/column & dataset validation and descriptive error messages.
